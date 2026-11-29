@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>فلاش كاردز ماهر</title>
+<title>Lexora</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,12 +64,14 @@ svg{flex:none}
 .logo{width:36px;height:36px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
 .logo svg{width:22px;height:22px}
 .brand h1{font-size:1.05rem;font-weight:700;line-height:1.25}
+.brand h1.en-brand{font-family:var(--f-en);font-size:1.3rem;letter-spacing:-.01em;direction:ltr;text-align:right}
 .stats{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.3}
 .stats b{color:var(--ink);font-weight:600}
 .top-actions{display:flex;align-items:center;gap:6px;min-width:0}
 .deck-pill{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding-inline:12px 6px;height:40px;min-width:0;max-width:min(260px,52vw)}
 .deck-pill svg{width:18px;height:18px;color:var(--muted)}
-.lang-pill{max-width:min(170px,40vw);padding-inline:10px 6px}
+.lang-pill{max-width:min(170px,44vw);padding-inline:10px 6px;flex:none}
+.lang-pill select{width:auto}
 .lang-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--border)}
 .lang-row:first-child{border-top:0}
 .lang-row b{font-weight:600}
@@ -170,11 +172,14 @@ details.disclosure[open]>summary{margin-bottom:12px}
 .face-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding-top:14px;min-width:0}
 .word{font-family:var(--f-en);font-weight:700;font-size:clamp(2.1rem,8vw,3.5rem);line-height:1.08;direction:ltr;overflow-wrap:anywhere;letter-spacing:-.01em}
 .hint{font-size:.9rem;color:var(--muted);max-width:42ch}
-.meaning{font-size:clamp(1.4rem,5vw,1.95rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.meaning{font-size:clamp(1.4rem,5vw,1.95rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere;transition:color .15s}
+.meaning.on{color:var(--accent)}
+.ex-item .exe{transition:color .15s}
 .small-word{font-family:var(--f-en);font-weight:500;direction:ltr}
 .ex-list{display:flex;flex-direction:column;gap:9px;width:100%;max-width:56ch}
 .ex-item{display:flex;flex-direction:column;gap:1px}
 .ex-item .exe{font-family:var(--f-en);direction:ltr;font-size:1rem;color:var(--ink);overflow-wrap:anywhere}
+.ex-item.on .exe{color:var(--accent);font-weight:600}
 .ex-item .exa{font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}
 .card-note{font-size:.82rem;color:var(--muted);max-width:56ch;overflow-wrap:anywhere;border-top:1px dashed var(--ruling);padding-top:6px;margin-top:2px}
 .study-controls{display:flex;flex-direction:column;gap:12px}
@@ -194,7 +199,23 @@ details.disclosure[open]>summary{margin-bottom:12px}
 @media (max-width:720px){.kbd{display:none}}
 @media (prefers-reduced-motion:reduce){.card,.tab,body{transition:none}}
 
+/* ---------- study extras ---------- */
+.mode-tools{display:flex;flex-wrap:wrap;gap:8px}
+.word.ar-front{font-family:var(--f-ar);direction:rtl;font-size:clamp(1.7rem,6.5vw,2.6rem);line-height:1.35;letter-spacing:0}
+.meaning.en-big{font-family:var(--f-en);direction:ltr;font-size:clamp(1.9rem,7vw,2.9rem);line-height:1.1}
+.small-ar{font-family:var(--f-ar);direction:rtl;font-weight:600}
+.btn.undo{color:var(--muted)}
+.btn.danger-btn{color:var(--margin-red);border-color:color-mix(in srgb,var(--margin-red) 45%,var(--border))}
+.btn.danger-btn.armed{background:var(--margin-red);color:var(--bg);border-color:var(--margin-red)}
+
 /* ---------- word info ---------- */
+.wi-toggle{display:flex;align-items:center;gap:10px;cursor:pointer;border-radius:10px;margin:-6px;padding:6px}
+.wi-toggle:hover{background:var(--surface-2)}
+.wi-toggle .wi-head{flex:1;min-width:0}
+.wi-chev{width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .15s;flex:none;margin-inline:4px}
+.word-info.open .wi-chev{transform:translateY(2px) rotate(-135deg)}
+.wi-body{display:flex;flex-direction:column;gap:12px}
+.wi-peek{font-size:.84rem;color:var(--muted)}
 .word-info{gap:12px}
 .wi-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .wi-head h2{font-size:1.05rem}
@@ -235,8 +256,118 @@ details.disclosure[open]>summary{margin-bottom:12px}
 .auto-status b{color:var(--ink)}
 .steps{font-size:.84rem;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:9px 12px}
 
+/* ---------- car mode (one deliberate dark look) ---------- */
+.car{position:fixed;inset:0;z-index:70;background:#05070b;color:#eef1f6;display:flex;flex-direction:column;
+  padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));color-scheme:dark}
+.car-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:1rem;color:#9aa4b5;font-variant-numeric:tabular-nums}
+.car-x{border:1px solid #2a3342;background:#11161f;color:#eef1f6;border-radius:999px;padding:10px 18px;font-size:1rem;min-height:48px}
+.car-speed{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;color:#eef1f6;font-weight:600}
+.car-speed .car-x{width:48px;padding:0;font-size:1.4rem}
+.car-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;min-height:0;padding-block:10px}
+.car-phase{font-size:1rem;color:#93a8ff;font-weight:600;min-height:1.5em}
+.car-word{font-family:var(--f-en);font-weight:700;font-size:clamp(2.6rem,12vw,5rem);line-height:1.05;direction:ltr;overflow-wrap:anywhere}
+.car-line{font-size:clamp(1.4rem,6vw,2.3rem);line-height:1.35;font-weight:600;overflow-wrap:anywhere;max-width:30ch}
+.car-line.en{font-family:var(--f-en);direction:ltr}
+.car-ar{font-size:clamp(1rem,4.2vw,1.4rem);color:#9aa4b5;overflow-wrap:anywhere;max-width:34ch}
+.car-ctrl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.car-btn{border:1px solid #2a3342;background:#11161f;color:#eef1f6;border-radius:18px;min-height:72px;font-size:1.15rem;font-weight:600}
+.car-btn:disabled{opacity:.35}
+.car-play{width:min(34vw,140px);height:min(34vw,140px);border-radius:999px;border:0;background:#93a8ff;color:#0b1120;display:grid;place-items:center}
+.car-play svg{width:46%;height:46%}
+.car-play.playing{background:#e2716a;color:#05070b}
+.car-note{font-size:.85rem;color:#6d798a;text-align:center;margin-top:10px}
+
+/* ---------- card kinds: word, sentence, question ---------- */
+.type-seg button{padding:6px 11px;font-size:.84rem}
+.type-seg b{font-weight:600;opacity:.65;margin-inline-start:4px;font-variant-numeric:tabular-nums}
+.tag.kind{background:var(--surface-2);color:var(--muted)}
+.tag.kind.k-sent{background:var(--accent-soft);color:var(--accent)}
+.tag.kind.k-q{background:var(--good-soft);color:var(--good)}
+.word.long,.word.ar-front.long{font-size:clamp(1.3rem,5vw,1.85rem);line-height:1.4;letter-spacing:0}
+.meaning.long{font-size:clamp(1.15rem,4.4vw,1.5rem);line-height:1.4}
+.meaning.en-big.long{font-size:clamp(1.25rem,4.8vw,1.7rem)}
+.ex-head{font-size:.74rem;font-weight:700;color:var(--accent);margin-bottom:1px}
+.fix-note{font-size:.88rem;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:8px 10px;text-align:start;overflow-wrap:anywhere}
+.row .w.long{font-weight:500;font-size:.95rem}
+.car-word.long{font-size:clamp(1.6rem,7vw,2.8rem);line-height:1.2}
+.add-type{margin-bottom:14px}
+.sq-out{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.sq-res{border:1px solid var(--border);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--surface)}
+.sq-res .sq-w{font-family:var(--f-en);direction:ltr;text-align:left;font-weight:700;overflow-wrap:anywhere}
+.sq-res .sq-l{font-family:var(--f-en);direction:ltr;text-align:left;overflow-wrap:anywhere}
+.sq-res .sq-a{font-size:.86rem;color:var(--muted)}
+.sq-res .lbl{font-size:.78rem;color:var(--muted);margin-top:4px}
+.sq-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sq-src{font-size:.9rem;color:var(--muted);overflow-wrap:anywhere;min-width:0}
+
+/* ---------- compact bar on phones ---------- */
+.filters-btn{display:none}
+.mode-more{display:contents}
+@media (max-width:560px){
+  .filters-btn{display:inline-flex}
+  .mode-more{display:none;width:100%;flex-wrap:wrap;gap:8px;justify-content:space-between}
+  .mode-bar.open .mode-more{display:flex}
+}
+.filters-btn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.filters-btn .fsum{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- spoken answer feedback ---------- */
+.rev-heard.sp{text-align:start;display:flex;flex-direction:column;gap:6px}
+.rev-heard.mid{background:var(--accent-soft);color:var(--ink)}
+.rev-heard.sp.ok,.rev-heard.sp.bad{color:var(--ink)}
+.rev-heard.sp.ok{border-inline-start:4px solid var(--good)}
+.rev-heard.sp.bad{border-inline-start:4px solid var(--margin-red)}
+.rev-heard.sp.mid{border-inline-start:4px solid var(--accent)}
+.fb-verdict{font-weight:700}
+.fb-better{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fb-better .en{font-family:var(--f-en);direction:ltr;font-weight:600;overflow-wrap:anywhere}
+.fb-note{font-size:.9rem;color:var(--muted)}
+.fb-wait{font-size:.88rem;color:var(--muted)}
+.tag.closest{margin-inline-start:6px}
+
+/* ---------- dialogue tools ---------- */
+.dlg-tools{display:inline-flex;gap:2px}
+
+/* ---------- speech rate ---------- */
+.rate-val{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;margin-inline-start:6px}
+.rate-row{display:flex;align-items:center;gap:10px}
+.rate-row input[type=range]{flex:1;min-width:0;height:32px;accent-color:var(--accent);cursor:pointer}
+.rate-step{width:40px;height:40px;font-size:1.3rem;font-weight:700;flex:none;line-height:1}
+.rate-scale{display:flex;justify-content:space-between;font-size:.78rem;color:var(--faint);font-variant-numeric:tabular-nums;padding-inline:50px}
+
+/* ---------- reverse + voice ---------- */
+.reveal-row{display:flex;gap:8px}
+.reveal-row .reveal{flex:1}
+.rev-mic{min-height:50px;padding-inline:16px}
+.rev-mic.on{background:var(--margin-red);border-color:var(--margin-red);color:var(--bg)}
+.rev-heard{text-align:center;font-size:.98rem;padding:8px 12px;border-radius:var(--r);background:var(--surface-2)}
+.rev-heard.ok{background:var(--good-soft);color:var(--good)}
+.rev-heard.bad{background:var(--red-soft);color:var(--margin-red)}
+.rate.suggest{box-shadow:0 0 0 3px var(--accent-soft);border-color:var(--accent)}
+
+/* ---------- cloze ---------- */
+.sent .blank{display:inline-block;min-width:4.5ch;border-bottom:3px solid var(--accent);color:transparent;margin-inline:2px;line-height:1.1}
+.sent .fill{color:var(--good);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.sent .fill.bad{color:var(--margin-red)}
+.cloze-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cloze-tools .btn.on{background:var(--margin-red);border-color:var(--margin-red);color:var(--bg)}
+
+/* ---------- dialogue ---------- */
+.dlg{display:flex;flex-direction:column;gap:10px}
+.dlg-title{font-weight:700}
+.dlg-line{display:flex;flex-direction:column;gap:2px;max-width:88%;padding:10px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);align-self:flex-start;transition:border-color .15s,box-shadow .15s}
+.dlg-line.b{align-self:flex-end;background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,var(--border))}
+.dlg-line.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.dlg-who{font-size:.75rem;color:var(--muted);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dlg-t{font-family:var(--f-en);direction:ltr;text-align:left;font-size:1.05rem;overflow-wrap:anywhere}
+.dlg-t mark{background:none;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.dlg-a{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
+.dlg-words{display:flex;flex-wrap:wrap;gap:6px}
+.dlg-line .icon-btn{min-height:28px;padding:2px 4px}
+
 /* ---------- quiz ---------- */
-.qtypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qtypes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (max-width:640px){.qtypes{grid-template-columns:1fr}}
 .qtype{border:1px solid var(--border);background:var(--surface-2);border-radius:var(--r);padding:14px;text-align:start;display:flex;flex-direction:column;gap:3px}
 .qtype b{font-size:1rem}
@@ -288,6 +419,22 @@ details.disclosure[open]>summary{margin-bottom:12px}
 .say-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 
 /* ---------- words ---------- */
+.ar-ask{display:flex;flex-direction:column;gap:10px}
+.ar-ask label{font-size:.9rem;font-weight:600}
+.ar-ask textarea{direction:rtl;text-align:right;font-family:var(--f-ar);min-height:64px}
+.ar-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.ar-options{grid-template-columns:1fr}}
+.ar-opt{border:1px solid var(--border);background:var(--surface-2);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ar-opt.chosen{border-color:var(--accent);background:var(--accent-soft)}
+.ar-opt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ar-opt-w{font-family:var(--f-en);font-weight:700;font-size:1.15rem;direction:ltr;overflow-wrap:anywhere}
+.ar-opt .meaning-s{font-weight:600}
+.ar-opt .note-s{font-size:.84rem;color:var(--muted)}
+.ar-opt .ex-s{font-family:var(--f-en);direction:ltr;text-align:left;font-size:.92rem;overflow-wrap:anywhere}
+.ar-opt .exa-s{font-size:.84rem;color:var(--muted)}
+.ar-opt-actions{display:flex;gap:6px;align-items:center;margin-top:2px}
+.or-line{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:.82rem;margin-top:4px}
+.or-line::before,.or-line::after{content:"";flex:1;height:1px;background:var(--border)}
 .words-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
 .words-head h2{font-size:1.3rem}
 .words-actions{display:flex;flex-wrap:wrap;gap:8px}
@@ -295,6 +442,8 @@ details.disclosure[open]>summary{margin-bottom:12px}
 .word-row input{flex:1 1 180px}
 .ai-note{font-size:.84rem;color:var(--muted)}
 .ex-rows{display:flex;flex-direction:column;gap:8px}
+.field.stale input{opacity:.45}
+.field.stale::after{content:"هدول للكلمة القديمة";font-size:.75rem;color:var(--margin-red)}
 .ex-row{display:grid;grid-template-columns:auto minmax(0,1.3fr) minmax(0,1fr);gap:6px;align-items:center}
 .ex-row .exn{font-size:.8rem;color:var(--muted);width:18px;text-align:center;font-variant-numeric:tabular-nums}
 @media (max-width:560px){.ex-row{grid-template-columns:auto minmax(0,1fr)}.ex-row input.ar{grid-column:2}}
@@ -312,11 +461,11 @@ details.disclosure[open]>summary{margin-bottom:12px}
 .list{display:flex;flex-direction:column}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--border)}
 .row:first-child{border-top:0}
-.row .w{font-family:var(--f-en);font-weight:600;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.row .w{font-family:var(--f-en);font-weight:600;direction:ltr;text-align:left;overflow-wrap:break-word;min-width:0}
 .row .m{overflow-wrap:anywhere;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .row .acts{display:flex;gap:2px;align-items:center}
 .mini-sel{width:auto;min-height:32px;padding:3px 6px;font-size:.8rem;max-width:120px}
-@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row .m{grid-column:1/-1;grid-row:2}}
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row .m{grid-column:1/-1;grid-row:2}.row .mini-sel{display:none}}
 .list-more{align-self:center}
 .drow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:11px 0;border-top:1px solid var(--border)}
 .drow:first-child{border-top:0}
@@ -367,7 +516,7 @@ details.disclosure[open]>summary{margin-bottom:12px}
     <div class="topbar-in">
       <div class="brand">
         <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="15" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/><path d="M6.5 10.5h8M6.5 14h5"/></svg></span>
-        <div><h1>فلاش كاردز ماهر</h1><div class="stats" id="stats">عم نحمّل الكروت…</div></div>
+        <div><h1 class="en-brand" lang="en">Lexora</h1><div class="stats" id="stats">عم نحمّل الكروت…</div></div>
       </div>
       <div class="top-actions">
         <div class="deck-pill lang-pill" title="اللغة">
@@ -399,7 +548,14 @@ details.disclosure[open]>summary{margin-bottom:12px}
         <button id="v-review" type="button" aria-pressed="true">مراجعة اليوم</button>
         <button id="v-browse" type="button" aria-pressed="false">كل الكروت</button>
       </div>
+      <button class="toggle filters-btn" id="filters-btn" type="button" aria-expanded="false" aria-controls="mode-more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg><span class="fsum" id="filters-sum">فلتر</span></button>
+      <div class="mode-more" id="mode-more">
+      <div class="mode-tools">
+      <button class="toggle" id="dir-btn" type="button" aria-pressed="false" title="بتشوف المعنى بالعربي وبتتذكر الكلمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span>بالعكس</span></button>
       <button class="toggle" id="shuffle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span>عشوائي</span></button>
+      </div>
+      <div class="seg type-seg" role="group" aria-label="نوع الكروت"></div>
+      </div>
     </div>
 
     <div class="counts" id="counts" aria-live="polite">
@@ -435,7 +591,11 @@ details.disclosure[open]>summary{margin-bottom:12px}
           <button class="btn primary" id="listen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>اسمع</span></button>
           <button class="btn" id="next" type="button">التالي<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
         </div>
-        <button class="btn primary reveal" id="reveal" type="button">اكشف المعنى</button>
+        <div class="reveal-row" id="reveal-row">
+          <button class="btn primary reveal" id="reveal" type="button">اكشف المعنى</button>
+          <button class="btn rev-mic" id="rev-mic" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg><span id="rev-mic-label">قولها</span></button>
+        </div>
+        <div class="rev-heard" id="rev-heard" aria-live="polite" hidden></div>
         <div class="ratings" id="ratings" role="group" aria-label="قديش كانت سهلة؟" hidden>
           <button class="btn rate" data-r="1" type="button"><b>نسيتها</b><small></small></button>
           <button class="btn rate" data-r="2" type="button"><b>صعبة</b><small></small></button>
@@ -444,7 +604,10 @@ details.disclosure[open]>summary{margin-bottom:12px}
         </div>
         <div class="sub-controls">
           <button class="btn sm" id="listen-ex" type="button">اسمع الأمثلة</button>
+          <button class="btn sm undo" id="undo" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>ارجع عن آخر تقييم</button>
           <button class="btn sm learned" id="learned-btn" type="button" aria-pressed="false">تعلّمتها</button>
+          <button class="btn sm" id="edit-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>عدّل</button>
+          <button class="btn sm danger-btn" id="del-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span id="del-label">احذف</span></button>
           <button class="btn sm" id="stop" type="button" hidden>وقّف الصوت</button>
           <button class="btn sm" id="to-browse" type="button" hidden>تمرّن على كل الكروت</button>
         </div>
@@ -461,10 +624,14 @@ details.disclosure[open]>summary{margin-bottom:12px}
           <span class="auto-status" id="auto-status">بيقرا الكروت ورا بعض، وإنت بس اسمع.</span>
         </div>
       </div>
+      <button class="btn" id="car-open" type="button" style="align-self:flex-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17v2M18 17v2"/><path d="M4 17v-4l2-5h12l2 5v4"/><path d="M4 13h16"/><circle cx="8" cy="15" r=".5"/><circle cx="16" cy="15" r=".5"/></svg>وضع السيارة</button>
       <p class="steps" id="auto-steps"></p>
       <details class="disclosure" id="auto-settings" open>
         <summary>إعدادات الاستماع</summary>
-        <div class="grid-3">
+        <div class="field rate-field"><label for="rate2">سرعة الصوت <b class="rate-val" data-rate-val></b></label>
+          <div class="rate-row" dir="ltr"><button class="round rate-step" type="button" data-rate-step="-0.05" aria-label="أبطأ">−</button><input type="range" class="rate-range" id="rate2" min="0.5" max="2" step="0.05"><button class="round rate-step" type="button" data-rate-step="0.05" aria-label="أسرع">+</button></div>
+          <div class="rate-scale" dir="ltr"><span data-rate-min></span><span>1×</span><span data-rate-max></span></div></div>
+        <div class="grid-3" style="margin-top:12px">
           <div class="field"><label for="word-reps">تكرار الكلمة</label>
             <select id="word-reps"><option value="1">مرة</option><option value="2">مرتين</option><option value="3">3 مرات</option><option value="4">4 مرات</option><option value="5">5 مرات</option></select></div>
           <div class="field"><label for="ex-reps">تكرار كل مثال</label>
@@ -483,12 +650,23 @@ details.disclosure[open]>summary{margin-bottom:12px}
       </details>
     </section>
 
+    <section class="panel" id="dlg-panel" aria-label="حوار اليوم" hidden>
+      <div><h2>حوار اليوم</h2><p class="sub" id="dlg-sub">Claude بيكتبلك حوار قصير بالكلمات اللي عم تتعلّمها هالأيام، وبتسمعه متل محادثة حقيقية بين شخصين.</p></div>
+      <div class="form-actions">
+        <button class="btn primary" id="dlg-play" type="button" hidden><svg id="dlg-play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg><span id="dlg-play-label">شغّل الحوار</span></button>
+        <button class="btn ai-btn" id="dlg-new" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg><span id="dlg-new-label">اكتبلي حوار</span></button>
+        <label class="check"><input type="checkbox" id="dlg-ar"> <span>اقرا الترجمة بعد كل جملة</span></label>
+      </div>
+      <div class="dlg" id="dlg-box"></div>
+    </section>
+
     <section class="panel" id="quiz" aria-label="اختبار" hidden>
       <div id="quiz-setup" class="stage">
         <div><h2>اختبر حالك</h2><p class="sub">الأسئلة بتنختار من المجموعة اللي مختارها فوق.</p></div>
         <div class="qtypes" role="group" aria-label="نوع الاختبار">
           <button class="qtype" data-type="mc" type="button" aria-pressed="true"><b>اختار الجواب الصح</b><small>بتشوف المعنى وبتختار الكلمة من 4 خيارات، أو العكس</small></button>
           <button class="qtype" data-type="type" type="button" aria-pressed="false"><b>اسمع واكتب</b><small>بتسمع الكلمة وبتكتبها، تمرين عالإملاء والسمع</small></button>
+          <button class="qtype" data-type="cloze" type="button" aria-pressed="false"><b>كمّل الجملة</b><small>جملة من أمثلتك والكلمة مخبّاية، وإنت بتكتبها أو بتقولها بشكلها الصح</small></button>
           <button class="qtype" data-type="say" type="button" aria-pressed="false" id="qtype-say"><b>قول الكلمة</b><small id="say-desc">بتلفظ الكلمة بصوتك، والتطبيق بيقلك إذا انفهمت صح</small></button>
         </div>
         <div class="grid-2">
@@ -539,7 +717,7 @@ details.disclosure[open]>summary{margin-bottom:12px}
       <div class="words-head">
         <div><h2>الكلمات</h2><p class="sub" id="words-count"></p></div>
         <div class="words-actions">
-          <button class="btn primary" id="add-toggle" type="button" aria-expanded="false" aria-controls="add-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>ضيف كلمات</button>
+          <button class="btn primary" id="add-toggle" type="button" aria-expanded="false" aria-controls="add-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>ضيف كروت</button>
           <button class="btn" id="manage-decks" type="button" aria-expanded="false" aria-controls="deck-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>المجموعات</button>
         </div>
       </div>
@@ -554,7 +732,34 @@ details.disclosure[open]>summary{margin-bottom:12px}
       </section>
 
       <section class="panel" id="add-panel" aria-label="ضيف كلمات" hidden>
-        <div class="panel-head"><h2>ضيف كلمة</h2></div>
+        <div class="panel-head"><h2 id="add-title">ضيف كلمة</h2></div>
+        <div class="seg add-type" id="add-type" role="group" aria-label="نوع الكرت">
+          <button type="button" data-t="word" aria-pressed="true">كلمة</button>
+          <button type="button" data-t="sent" aria-pressed="false">جملة</button>
+          <button type="button" data-t="q" aria-pressed="false">سؤال</button>
+        </div>
+        <div class="sq-box" id="add-sq" hidden>
+          <div class="field"><label for="sq-deck">المجموعة</label><select id="sq-deck" style="max-width:260px"></select></div>
+          <div class="field" style="margin-top:12px"><label for="sq-text" id="sq-label"></label>
+            <textarea id="sq-text" rows="3"></textarea>
+            <p class="ai-note" id="sq-note"></p></div>
+          <div class="form-actions">
+            <button class="btn primary" id="sq-go" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg><span id="sq-go-label">اكتبلي الكرت</span></button>
+            <button class="btn" id="sq-stop" type="button" hidden>وقّف</button>
+            <span class="sub" id="sq-status" aria-live="polite"></span>
+          </div>
+          <div class="sq-out" id="sq-out"></div>
+        </div>
+        <div class="ar-ask" id="ar-ask" hidden>
+          <label for="ar-text" id="ar-label">ما بتعرف الكلمة؟ اكتب بالعربي شو بدك تقول</label>
+          <textarea id="ar-text" rows="2" placeholder="مثلاً: كيف بقول إنه البنطلون واسع كتير عليّ"></textarea>
+          <div class="form-actions">
+            <button class="btn ai-btn" id="ar-go" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg><span id="ar-go-label">اقترحلي كلمات</span></button>
+            <span class="sub" id="ar-status" aria-live="polite"></span>
+          </div>
+          <div class="ar-options" id="ar-options"></div>
+          <div class="or-line" aria-hidden="true"><span>أو عندك الكلمة؟ اكتبها تحت</span></div>
+        </div>
         <form id="add-form" class="add-grid" autocomplete="off">
           <div class="field"><label for="add-deck">المجموعة</label>
             <div class="word-row"><select id="add-deck" style="flex:0 1 220px"></select>
@@ -573,7 +778,7 @@ details.disclosure[open]>summary{margin-bottom:12px}
             </div></div>
           <div class="form-actions"><button class="btn primary" type="submit" id="add-submit">ضيف الكرت</button></div>
         </form>
-        <details class="disclosure">
+        <details class="disclosure" id="bulk-box">
           <summary>ضيف كذا كلمة مرة وحدة</summary>
           <div class="field">
             <label for="bulk" id="bulk-label">كل كلمة بسطر</label>
@@ -599,7 +804,8 @@ details.disclosure[open]>summary{margin-bottom:12px}
       <section class="panel" aria-label="قائمة الكلمات">
         <div class="list-tools">
           <label class="sr" for="word-search">دوّر على كلمة</label>
-          <input type="search" id="word-search" placeholder="دوّر على كلمة أو معنى…" autocomplete="off">
+          <input type="search" id="word-search" placeholder="دوّر على كلمة أو جملة أو معنى…" autocomplete="off">
+          <div class="seg type-seg" role="group" aria-label="نوع الكروت"></div>
           <button class="btn ai-btn" id="fill-missing" type="button" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg><span id="fill-missing-label"></span></button>
         </div>
         <div class="list" id="list"></div>
@@ -616,7 +822,7 @@ details.disclosure[open]>summary{margin-bottom:12px}
       </div>
       <div class="chart-block">
         <h3>مراجعاتك بآخر 30 يوم</h3>
-        <p class="chart-sub">كل اللغات والمجموعات · مرّق على العمود لتشوف الرقم</p>
+        <p class="chart-sub" id="chart-days-sub">كل المجموعات · مرّق على العمود لتشوف الرقم</p>
         <div class="chart" id="chart-days"></div>
       </div>
       <div class="chart-block">
@@ -673,27 +879,34 @@ details.disclosure[open]>summary{margin-bottom:12px}
           </div>
           <p class="sub" id="el-key-note"></p>
         </div>
-        <div class="grid-2">
-          <div class="field"><label for="voice">الصوت</label><select id="voice"></select></div>
-          <div class="field"><label for="rate">السرعة</label>
-            <select id="rate"><option value="0.75">بطيء</option><option value="0.9">أبطأ شوي</option><option value="1">عادي</option><option value="1.15">أسرع</option></select></div>
-        </div>
+        <div class="field"><label for="voice">الصوت</label><select id="voice"></select></div>
+        <div class="field rate-field"><label for="rate">سرعة الصوت <b class="rate-val" data-rate-val></b></label>
+          <div class="rate-row" dir="ltr"><button class="round rate-step" type="button" data-rate-step="-0.05" aria-label="أبطأ">−</button><input type="range" class="rate-range" id="rate" min="0.5" max="2" step="0.05"><button class="round rate-step" type="button" data-rate-step="0.05" aria-label="أسرع">+</button></div>
+          <div class="rate-scale" dir="ltr"><span data-rate-min></span><span>1×</span><span data-rate-max></span></div></div>
         <p class="voice-note" id="voice-note"></p>
-      </section>
-      <section class="panel">
-        <h3>نسخة احتياطية</h3>
-        <p class="sub">كلماتك وتقدّمك محفوظين على هالجهاز بس. نزّل نسخة كل فترة، وفيك ترجّعها أو تنقلها لجهاز تاني.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <button type="button" class="btn sm" id="backup-out">نزّل نسخة</button>
-          <button type="button" class="btn sm" id="backup-in-btn">رجّع من نسخة</button>
-          <input type="file" id="backup-in" accept="application/json,.json" hidden>
-        </div>
       </section>
       <section class="panel">
         <h3>الدراسة</h3>
         <div class="field"><label for="new-per-day">كلمات جديدة باليوم</label>
           <input type="number" id="new-per-day" min="1" max="999" step="1" inputmode="numeric" style="max-width:140px"></div>
+        <div class="field"><label for="new-per-day-sq">جمل وأسئلة جديدة باليوم</label>
+          <input type="number" id="new-per-day-sq" min="0" max="999" step="1" inputmode="numeric" style="max-width:140px"></div>
         <label class="check"><input type="checkbox" id="auto"> <span>اسمع الكلمة لحالها لما يطلع كرت جديد</span></label>
+      </section>
+      <section class="panel" id="backup-panel" hidden>
+        <h3>نسخة احتياطية</h3>
+        <p class="sub">بتنزّل كل كروتك من كل اللغات بملف على جهازك، وبترجّعها من الملف إذا احتجت.</p>
+        <div class="form-actions" id="bk-export">
+          <button class="btn" id="bk-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>ملف Excel (CSV)</button>
+          <button class="btn" id="bk-json" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>نسخة كاملة (JSON)</button>
+        </div>
+        <p class="sub" id="bk-note">ملف Excel بينفتح بأي مكان. النسخة الكاملة فيها كل شي، حتى مواعيد المراجعة والشرح.</p>
+        <div class="form-actions"><button class="btn" id="bk-site" type="button" hidden>جيب الكروت الجديدة من الموقع</button><button class="btn" id="bk-restore" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>رجّع من نسخة (JSON)</button>
+          <input type="file" id="bk-file" accept=".json,application/json" hidden></div>
+        <div id="bk-restore-box" hidden>
+          <p class="sub" id="bk-restore-msg" aria-live="polite"></p>
+          <div class="form-actions" id="bk-restore-acts"><button class="btn primary" id="bk-restore-go" type="button">رجّعهم</button><button class="btn" id="bk-restore-cancel" type="button">إلغاء</button></div>
+        </div>
       </section>
       <section class="panel" id="bg-panel">
         <h3>الاستماع بالخلفية</h3>
@@ -703,6 +916,50 @@ details.disclosure[open]>summary{margin-bottom:12px}
     </div>
   </div>
 </div>
+  <div class="sheet-backdrop" id="edit-sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+      <div class="sheet-head"><h2 id="edit-title">عدّل الكرت</h2>
+        <button class="round" id="edit-close" type="button" aria-label="سكّر بدون حفظ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <form class="panel" id="edit-form" autocomplete="off">
+        <div class="field" id="ed-prompt-field" hidden><label for="ed-prompt" id="ed-prompt-label">اللي كتبته</label><input type="text" id="ed-prompt"></div>
+        <div class="field"><label for="ed-word" id="ed-word-label">الكلمة</label><input type="text" id="ed-word" dir="ltr" class="en" required autocapitalize="off"></div>
+        <div class="field"><label for="ed-meaning">المعنى</label><input type="text" id="ed-meaning"></div>
+        <div class="field"><label for="ed-deck">المجموعة</label><select id="ed-deck"></select></div>
+        <div class="field"><span class="lbl" id="ed-ex-label">الأمثلة مع ترجمتها</span>
+          <div class="ex-rows">
+            <div class="ex-row"><span class="exn">1</span><input type="text" id="ed-ex-0" dir="ltr" class="en" aria-label="المثال 1"><input type="text" id="ed-ar-0" class="ar" placeholder="ترجمته" aria-label="ترجمة المثال 1"></div>
+            <div class="ex-row"><span class="exn">2</span><input type="text" id="ed-ex-1" dir="ltr" class="en" aria-label="المثال 2"><input type="text" id="ed-ar-1" class="ar" placeholder="ترجمته" aria-label="ترجمة المثال 2"></div>
+            <div class="ex-row"><span class="exn">3</span><input type="text" id="ed-ex-2" dir="ltr" class="en" aria-label="المثال 3"><input type="text" id="ed-ar-2" class="ar" placeholder="ترجمته" aria-label="ترجمة المثال 3"></div>
+          </div>
+          <div class="form-actions"><button class="btn ai-btn sm" type="button" id="ed-ai" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg><span id="ed-ai-label">اكتبلي أمثلة جديدة</span></button></div></div>
+        <div class="field"><label for="ed-note">ملاحظة</label><input type="text" id="ed-note" placeholder="أي شي بدك تتذكره عن الكلمة"></div>
+        <p class="sub" id="ed-msg"></p>
+        <div class="form-actions"><button class="btn primary" type="submit" id="ed-save">احفظ</button><button class="btn" type="button" id="ed-cancel">إلغاء</button></div>
+      </form>
+      <section class="panel">
+        <h3>احذف الكرت</h3>
+        <p class="sub">بينحذف الكرت مع مواعيد مراجعته، وما فيك ترجعه.</p>
+        <button class="btn danger-btn" type="button" id="ed-del" style="align-self:flex-start">احذف الكرت</button>
+      </section>
+    </div>
+  </div>
+  <div class="car" id="car" role="dialog" aria-modal="true" aria-label="وضع السيارة" hidden>
+    <div class="car-top"><span id="car-prog"></span>
+      <div class="car-speed" dir="ltr"><button class="car-x" type="button" data-rate-step="-0.1" aria-label="أبطأ">−</button><span data-rate-num dir="ltr" style="unicode-bidi:isolate;min-width:3.2em;text-align:center"></span><button class="car-x" type="button" data-rate-step="0.1" aria-label="أسرع">+</button></div>
+      <button class="car-x" id="car-exit" type="button">اطلع ✕</button></div>
+    <div class="car-main">
+      <div class="car-phase" id="car-phase"></div>
+      <div class="car-word" id="car-word"></div>
+      <div class="car-line" id="car-line"></div>
+      <div class="car-ar" id="car-ar"></div>
+    </div>
+    <div class="car-ctrl">
+      <button class="car-btn" id="car-prev" type="button">السابق</button>
+      <button class="car-play" id="car-play" type="button" aria-label="شغّل"><svg id="car-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></button>
+      <button class="car-btn" id="car-next" type="button">التالي</button>
+    </div>
+    <p class="car-note" id="car-note">اسمع بس، وخلّي عيونك عالطريق.</p>
+  </div>
 <div class="toast" id="toast" dir="rtl" lang="ar" hidden></div>
 <div class="tip" id="tip" dir="rtl" lang="ar" hidden></div>
 
@@ -742,15 +999,29 @@ function langCards(){ return cards.filter(c=>langOf(c)===curLang); }
 let cards = [];
 let view = "review", shuffled = false, order = [], curId = null, flipped = false;
 let ttsState = "idle", browserSpeaking = false;
-let settings = {engine:"eleven", elVoice:"l6TXjDDmLpymJ7vrWiEI", bgVoice:true, shuffle:false, autoLimit:0, voice:"buttery", rate:1, auto:false, browserVoice:"", wordReps:3, exReps:3, readMeaning:true, readExample:true, loop:false, gap:1, newPerDay:10, view:"review", quizType:"mc", quizDir:"m2w", quizCount:10, sayExample:true};
+let settings = {engine:"claude", elVoice:"l6TXjDDmLpymJ7vrWiEI", bgVoice:true, shuffle:false, autoLimit:0, voice:"buttery", rate:1, auto:false, browserVoice:"", wordReps:3, exReps:3, readMeaning:true, readExample:true, loop:false, gap:1, newPerDay:10, view:"review", quizType:"mc", quizDir:"m2w", quizCount:10, sayExample:true, studyDir:"w2m", infoOpen:false, dlgAr:false, typeFilter:"*", newPerDaySQ:5};
+const SETTINGS_DEF = {...settings};
 try { Object.assign(settings, JSON.parse(localStorage.getItem("fc-settings") || "{}")); } catch(e) {}
 view = settings.view==="browse" ? "browse" : "review";
 let tab = ["study","listen","quiz","words","stats"].includes(settings.tab) ? settings.tab : (settings.view==="quiz" ? "quiz" : settings.view==="stats" ? "stats" : "study");
 let listQuery = "", listLimit = 60;
 let selDeck = typeof settings.deck==="string" ? settings.deck : "*";
 const deckOf = c => (c && typeof c.deck==="string") ? c.deck : "";
-const deckLabel = d => d==="@learned" ? "الكلمات اللي تعلّمتها" : (d || "عام");
-function deckCards(){ const lc=langCards(); return selDeck==="*" ? lc : selDeck==="@learned" ? lc.filter(c=>c.learned) : lc.filter(c=>deckOf(c)===selDeck); }
+const deckLabel = d => d==="@learned" ? "الكلمات اللي تعلّمتها" : d==="@hard" ? "الكلمات الصعبة" : (d || "عام");
+const isVirtualDeck = d => d==="*" || d==="@learned" || d==="@hard";
+const isHard = c => Math.max(c.misses||0, (c.srs&&c.srs.lapses)||0, (c.srsR&&c.srsR.lapses)||0)>=2 && !isMastered(c);
+/* three kinds of card: a word (default), a sentence ("sent") and a question ("q") */
+const kindOf = c => c && (c.type==="sent" || c.type==="q") ? c.type : "word";
+const isWordCard = c => kindOf(c)==="word";
+const KIND_LABEL = {word:"كلمة", sent:"جملة", q:"سؤال"};
+const hasArabic = t => /[\u0600-\u06FF]/.test(t||"");
+function deckBase(){ const lc=langCards(); return selDeck==="*" ? lc : selDeck==="@learned" ? lc.filter(c=>c.learned) : selDeck==="@hard" ? lc.filter(isHard) : lc.filter(c=>deckOf(c)===selDeck); }
+function deckCards(){ const b=deckBase(), tf=settings.typeFilter; return tf==="word"||tf==="sent"||tf==="q" ? b.filter(c=>kindOf(c)===tf) : b; }
+/* each direction has its own schedule: srs (word → meaning) and srsR (Arabic → word, words only) */
+const isRev = () => settings.studyDir==="m2w" && tab==="study";
+const SKc = c => isRev() && isWordCard(c) ? "srsR" : "srs";
+const SK = () => isRev() ? "srsR" : "srs";
+const S = c => c ? (c[SKc(c)] || null) : null;
 function examplesOf(c){
   if (!c) return [];
   const str=v=>typeof v==="string"?v.trim():"";
@@ -759,7 +1030,16 @@ function examplesOf(c){
 }
 function allDecks(){ const s=new Set(decks); langCards().forEach(c=>{ if (deckOf(c)) s.add(deckOf(c)); }); return [...s].sort((a,b)=>a.localeCompare(b,"ar")); }
 const isoDay = t => { const d=new Date(t); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
-const saveSettings = () => { try { localStorage.setItem("fc-settings", JSON.stringify(settings)); } catch(e) {} };
+function saveSettings(){ try { localStorage.setItem("fc-settings", JSON.stringify(settings)); } catch(e) {} queueSync(); }
+/* settings that follow you between phone and computer (kept in the shared store) */
+const SYNC_KEYS = ["voice","rate","wordReps","exReps","gap","readMeaning","readExample","loop","bgVoice","autoLimit","newPerDay","quizType","quizDir","quizCount","sayExample","studyDir","auto","shuffle","infoOpen","dlgAr","typeFilter","newPerDaySQ"];
+let syncReady=false, syncT=null, lastSynced="";
+function syncPick(){ const o={}; SYNC_KEYS.forEach(k=>{ if (settings[k]!==undefined) o[k]=settings[k]; }); return o; }
+function queueSync(){
+  if (!db || !syncReady) return;
+  clearTimeout(syncT);
+  syncT=setTimeout(()=>{ const o=syncPick(), j=JSON.stringify(o); if (j===lastSynced) return; lastSynced=j; db.doc("meta/settings").set({s:o, at:Date.now()}).catch(()=>{ lastSynced=""; }); }, 700);
+}
 
 /* ---------- toast ---------- */
 let toastT;
@@ -768,9 +1048,10 @@ function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; cle
 /* ---------- spaced repetition (SM-2 style, like Anki) ---------- */
 const dayKey = t => { const d=new Date(t); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
 const endOfToday = () => { const d=new Date(); d.setHours(23,59,59,999); return d.getTime(); };
-function schedule(c, r){
+function schedule(c, r, base){
   const t = Date.now();
-  const s = c.srs ? {...c.srs} : {state:"learning", step:0, interval:0, ease:2.5, reps:0, lapses:0, firstDay:dayKey(t)};
+  const b0 = base===undefined ? c.srs : base;
+  const s = b0 ? {...b0} : {state:"learning", step:0, interval:0, ease:2.5, reps:0, lapses:0, firstDay:dayKey(t)};
   s.reps = (s.reps||0)+1; s.last = t;
   if (s.state === "learning"){
     if (r===1){ s.step=0; s.due=t+STEPS[0]*MIN; }
@@ -812,28 +1093,34 @@ function cardStatus(c){
 const isMastered = c => c.srs && c.srs.state==="review" && c.srs.interval>=21;
 function reviewQueue(){
   const t=Date.now(), eod=endOfToday(), today=dayKey(t);
-  const learnDue=[], learnSoon=[], rev=[], fresh=[];
-  const newToday = langCards().filter(c=>c.srs && c.srs.firstDay===today).length;
+  const learnDue=[], learnSoon=[], revs=[], fresh=[];
+  const newTodayW = langCards().filter(c=>isWordCard(c) && S(c) && S(c).firstDay===today).length;
+  const newTodayS = langCards().filter(c=>!isWordCard(c) && S(c) && S(c).firstDay===today).length;
+  const rev = isRev();
   for (const c of deckCards()){
-    const s=c.srs;
+    if (rev && isWordCard(c) && !c.meaning) continue;
+    const s=S(c);
     if (!s) fresh.push(c);
     else if (s.state!=="review"){ if (s.due<=t) learnDue.push(c); else if (s.due<=t+20*MIN) learnSoon.push(c); }
-    else if (s.due<=eod) rev.push(c);
+    else if (s.due<=eod) revs.push(c);
   }
-  const byDue=(a,b)=>a.srs.due-b.srs.due;
-  learnDue.sort(byDue); learnSoon.sort(byDue); rev.sort(byDue);
+  const byDue=(a,b)=>S(a).due-S(b).due;
+  learnDue.sort(byDue); learnSoon.sort(byDue); revs.sort(byDue);
   fresh.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
-  const newLeft=Math.max(0, settings.newPerDay-newToday);
-  const freshToday=fresh.slice(0,newLeft);
-  let q=[...learnDue, ...rev, ...freshToday];
+  const fw=fresh.filter(isWordCard), fs=fresh.filter(c=>!isWordCard(c));
+  const freshToday=[...fw.slice(0, Math.max(0, settings.newPerDay-newTodayW)), ...fs.slice(0, Math.max(0, (settings.newPerDaySQ??5)-newTodayS))]
+    .sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  let q=[...learnDue, ...revs, ...freshToday];
   if (!q.length) q=learnSoon;
-  return {q, nNew:freshToday.length, nLearn:learnDue.length+learnSoon.length, nRev:rev.length, freshLeft:fresh.length-freshToday.length};
+  return {q, nNew:freshToday.length, nLearn:learnDue.length+learnSoon.length, nRev:revs.length, freshLeft:fresh.length-freshToday.length};
 }
 
 /* ---------- ordering ---------- */
+let pinId = null;
 function rebuildOrder(){
   const ids = view==="review" ? reviewQueue().q.map(c=>c.id)
     : [...deckCards()].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).map(c=>c.id);
+  if (pinId && view==="review" && !ids.includes(pinId) && cards.some(c=>c.id===pinId)) ids.unshift(pinId);
   if (shuffled){
     const set=new Set(ids);
     const keep = order.filter(id=>set.has(id)), kept=new Set(keep);
@@ -866,7 +1153,7 @@ function renderStats(){
 }
 function nextDueText(){
   const t=Date.now(); let min=Infinity;
-  cards.forEach(c=>{ if (c.srs && c.srs.due>t) min=Math.min(min,c.srs.due); });
+  langCards().forEach(c=>{ const s=S(c); if (s && s.due>t) min=Math.min(min,s.due); });
   const left = reviewQueue().freshLeft;
   const parts=[];
   if (min<Infinity) parts.push("الكرت الجاي بعد "+fmtDur(min-t)+".");
@@ -879,7 +1166,19 @@ function renderCard(){
   $("#card").classList.toggle("flipped", flipped && !!c);
   document.querySelector(".back").setAttribute("aria-hidden", String(!flipped));
   $("#card").disabled = !c;
-  ["#listen","#listen-ex","#learned-btn"].forEach(s=>$(s).disabled=!c);
+  ["#listen","#listen-ex","#learned-btn","#edit-btn","#del-btn"].forEach(s=>$(s).disabled=!c);
+  if (delArm && (!c || delArm.id!==c.id)) disarmDel();
+  const kind = kindOf(c), special = kind!=="word";
+  const revFront = review && isRev() && !flipped && !special;
+  if (revFront){ $("#listen").disabled=true; $("#listen-ex").disabled=true; }
+  /* a sentence card shows your idea on the front: if it is in Arabic, hearing the sentence would give the answer away */
+  $("#listen").dataset.lock = "";
+  if (c && !flipped && tab==="study" && kind==="sent"){
+    $("#listen-ex").disabled=true;
+    if (hasArabic(c.prompt || c.meaning || "")) $("#listen").dataset.lock="1";
+  }
+  if (c && !flipped && tab==="study" && kind==="q") $("#listen-ex").disabled=true;
+  $("#undo").hidden = !(lastRate && review && tab==="study");
   $("#prev").hidden = $("#next").hidden = review;
   $("#prev").disabled = $("#next").disabled = !c;
   $("#controls").classList.toggle("solo", review);
@@ -888,7 +1187,19 @@ function renderCard(){
   $("#ratings").hidden = !review || !c || !flipped;
   $("#to-browse").hidden = !(review && !c && deckCards().length && mode!=="loading");
   applyTab();
-  $("#kbd").textContent = review ? "المسافة: اقلب الكرت · الأرقام من 1 لـ 4: التقييم" : "المسافة: اقلب الكرت · الأسهم: التالي والسابق";
+  $("#reveal").textContent = kind==="sent" ? "اكشف الجملة" : kind==="q" ? "اكشف الأجوبة" : isRev() ? "اكشف الكلمة" : "اكشف المعنى";
+  $("#reveal-row").hidden = $("#reveal").hidden;
+  const spFront = !!c && special && !flipped && tab==="study";
+  $("#rev-mic").hidden = !(dict && c && (revFront || spFront));
+  if (!say.custom) $("#rev-mic-label").textContent = spFront ? "قول جوابك" : "قولها";
+  renderFilterBtn();
+  const rh=$("#rev-heard"), rr=revResult && c && revResult.id===c.id && flipped && review ? revResult : null;
+  rh.hidden=!rr; rh.className="rev-heard"+(rr && !rr.sp ? " "+(rr.res==="no"?"bad":"ok") : "");
+  if (rr && rr.sp) renderFeedback(rh, rr, c);
+  else if (rr){ rh.textContent=""; const e=el("span","en",rr.heard); e.lang=curLang; rh.append("سمعت: ", e, rr.res==="ok" ? " · صح!" : rr.res==="close" ? " · قريبة كتير، انتبه عاللفظ" : " · مو هي. الصح: ", ...(rr.res==="no" ? [Object.assign(el("span","en",c.word),{lang:curLang})] : [])); }
+  const sug = !rr ? 0 : rr.sp ? (rr.fb ? rr.fb.score : 0) : (rr.res==="no"?1:rr.res==="close"?2:3);
+  document.querySelectorAll(".rate").forEach(b=>b.classList.toggle("suggest", +b.dataset.r===sug));
+  $("#kbd").textContent = review ? "المسافة: اقلب الكرت · الأرقام من 1 لـ 4: التقييم · Z: ارجع عن آخر تقييم" : "المسافة: اقلب الكرت · الأسهم: التالي والسابق";
   const tag = $("#front-tag"); tag.innerHTML="";
   if (!c){
     $("#word-info").hidden = true;
@@ -897,63 +1208,86 @@ function renderCard(){
     $("#listen-ex").hidden = true;
     $("#hint").textContent = mode==="loading" ? "عم نحمّل الكروت…" :
       !cards.length ? "ما في كروت لسا. ضيف أول كلمة من تحت." :
-      !deckCards().length ? "ما في كروت بهالمجموعة لسا. ضيف كلمات إلها من تحت." :
+      !deckCards().length ? (selDeck==="@hard" ? "لسا ما في كلمات صعبة. الكلمة بتنضاف هون لحالها لما تنساها أو تغلط فيها مرتين." : "ما في كروت بهالمجموعة لسا. ضيف كلمات إلها من تحت.") :
       review ? ("خلصت مراجعة اليوم، برافو. " + nextDueText()) : "";
     return;
   }
-  $("#word").textContent = c.word;
-  $("#hint").textContent = review ? "حاول تتذكر المعنى، بعدين اكشفه" : "اكبس عالكرت لتشوف المعنى";
+  const rv = review && isRev() && !special;
+  const promptFront = kind==="sent" && tab==="study";
+  const frontText = rv ? c.meaning : promptFront ? (c.prompt || c.meaning || c.word) : c.word;
+  const frontAr = rv || (promptFront && hasArabic(frontText));
+  $("#word").textContent = frontText;
+  $("#word").classList.toggle("ar-front", frontAr);
+  $("#word").classList.toggle("long", special);
+  $("#hint").textContent =
+    kind==="sent" ? (tab==="study" ? "قول الفكرة "+L().adj+" بصوت عالي، بعدين اقلب الكرت" : "اكبس عالكرت لتشوف الطرق التلاتة") :
+    kind==="q" ? (tab==="study" ? "جاوب "+L().adj+" بصوت عالي، بعدين اقلب الكرت" : "اكبس عالكرت لتشوف الأجوبة") :
+    rv ? "شو الكلمة "+L().adj+"؟ قولها بصوت عالي، بعدين اكشفها" : review ? "حاول تتذكر المعنى، بعدين اكشفه" : "اكبس عالكرت لتشوف المعنى";
   $("#pos").textContent = review ? "باقي "+order.length : (order.indexOf(curId)+1)+" / "+order.length;
   const st = cardStatus(c);
-  const s=document.createElement("span"); s.className="tag "+st.cls; s.textContent = review ? (c.srs ? (c.srs.state==="review"?"مراجعة":"عم تتعلّمها") : "جديدة") : st.text;
-  tag.append(s);
-  $("#back-word").textContent = c.word;
-  $("#word").lang = curLang; $("#back-word").lang = curLang;
-  const cPos=(cleanInfo(c.info)||{}).pos||"";
+  const sc=S(c);
+  const s=document.createElement("span"); s.className="tag "+st.cls; s.textContent = review ? (sc ? (sc.state==="review"?"مراجعة":"عم تتعلّمها") : "جديدة") : st.text;
+  tag.append(s, el("span","tag kind k-"+kind, KIND_LABEL[kind]));
+  const bw = rv ? c.meaning : kind==="sent" ? ((c.prompt && norm(c.prompt)!==norm(c.word)) ? c.prompt : (c.meaning||"")) : c.word;
+  const bwAr = rv || (kind==="sent" && hasArabic(bw));
+  $("#back-word").textContent = bw;
+  $("#back-word").classList.toggle("small-word", !bwAr); $("#back-word").classList.toggle("small-ar", bwAr);
+  $("#word").lang = frontAr ? "ar" : curLang; $("#back-word").lang = bwAr ? "ar" : curLang;
+  const cPos = special ? KIND_LABEL[kind] : ((cleanInfo(c.info)||{}).pos||"");
   const bp=$("#back-pos"); bp.textContent = cPos || "المعنى"; bp.className = cPos ? "pos-tag" : "";
-  $("#meaning").textContent = c.meaning || "";
+  const bigEn = rv || kind==="sent";
+  $("#meaning").textContent = rv || kind==="sent" ? c.word : (c.meaning || "");
+  $("#meaning").classList.toggle("en-big", bigEn); $("#meaning").classList.toggle("long", special); $("#meaning").classList.remove("on"); $("#meaning").lang = bigEn ? curLang : "ar";
   const EL=$("#ex-list"); EL.innerHTML="";
-  examplesOf(c).forEach(ex=>{
+  if (special){
+    if (c.fix) EL.append(el("div","fix-note","✎ "+c.fix));
+    if (kind==="sent" && c.meaning && !hasArabic(bw)) EL.append(el("div","fix-note","المعنى: "+c.meaning));
+  }
+  const heads = kind==="sent" ? ["الأبسط","عادية","الأقوى"] : kind==="q" ? ["جواب 1","جواب 2","جواب 3"] : null;
+  examplesOf(c).forEach((ex,k)=>{
     const it=document.createElement("div"); it.className="ex-item";
+    if (heads){ const hd=el("div","ex-head",heads[k]||""); if (rr && rr.sp && rr.fb && rr.fb.closest===k+1) hd.append(el("span","tag closest","الأقرب لكلامك")); it.append(hd); }
     const e=document.createElement("div"); e.className="exe"; e.lang="en"; e.textContent=ex.en; it.append(e);
     if (ex.ar){ const a=document.createElement("div"); a.className="exa"; a.textContent=ex.ar; it.append(a); }
     EL.append(it);
   });
   const lb=$("#learned-btn"); lb.setAttribute("aria-pressed", String(!!c.learned)); lb.textContent = c.learned ? "تعلّمتها ✓" : "تعلّمتها";
   $("#card-note").textContent = c.note || ""; $("#card-note").hidden = !c.note;
-  renderInfo(c);
+  if (special) $("#word-info").hidden=true; else renderInfo(c);
   $("#listen-ex").hidden = !examplesOf(c).length;
-  $("#listen-ex").textContent = examplesOf(c).length>1 ? "اسمع الأمثلة" : "اسمع المثال";
+  $("#listen-ex").textContent = kind==="sent" ? "اسمع الطرق" : kind==="q" ? "اسمع الأجوبة" : examplesOf(c).length>1 ? "اسمع الأمثلة" : "اسمع المثال";
   if (review && flipped){
     const t=Date.now();
     document.querySelectorAll(".rate").forEach(b=>{
-      const ns = schedule(c, +b.dataset.r);
+      const ns = schedule(c, +b.dataset.r, S(c));
       b.querySelector("small").textContent = "بعد " + fmtDur(ns.due - t);
     });
   }
 }
+const PENCIL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
 const ICON_SPEAK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
 function renderList(){
   const list = $("#list"); list.innerHTML="";
   if (mode==="loading"){ const d=document.createElement("div"); d.className="empty"; d.textContent="عم نحمّل الكروت…"; list.append(d); return; }
-  if (!deckCards().length){ const d=document.createElement("div"); d.className="empty"; d.textContent= cards.length ? "ما في كلمات بهالمجموعة لسا." : "القائمة فاضية. أول كلمة بتضيفها بتطلع هون."; list.append(d); return; }
+  if (!deckCards().length){ const d=document.createElement("div"); d.className="empty"; d.textContent= selDeck==="@hard" ? "لسا ما في كلمات صعبة. الكلمة بتنضاف هون لما تنساها أو تغلط فيها مرتين." : cards.length ? "ما في كلمات بهالمجموعة لسا." : "القائمة فاضية. أول كلمة بتضيفها بتطلع هون."; list.append(d); return; }
   const deckNames = allDecks();
   const q = norm(listQuery);
   const all = [...deckCards()].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  const found = q ? all.filter(c=>norm(c.word).includes(q) || (c.meaning||"").includes(listQuery.trim())) : all;
+  const found = q ? all.filter(c=>norm(c.word).includes(q) || (c.meaning||"").includes(listQuery.trim()) || (c.prompt && norm(c.prompt).includes(q))) : all;
   $("#words-count").textContent = (q ? found.length+" من "+all.length : nWords(all.length)) + " · " + deckLabel(selDeck==="*"?"*":selDeck).replace("*","كل المجموعات");
   $("#list-more").hidden = found.length<=listLimit;
   if (!found.length){ const d=document.createElement("div"); d.className="empty"; d.textContent="ما لقيت كلمة بهالبحث."; list.append(d); return; }
   found.slice(0,listLimit).forEach(c=>{
     const row=document.createElement("div"); row.className="row";
-    const w=document.createElement("div"); w.className="w"; w.lang="en"; w.textContent=c.word;
+    const w=document.createElement("div"); w.className="w"+(isWordCard(c)?"":" long"); w.lang=curLang; w.textContent=c.word;
     const m=document.createElement("div"); m.className="m";
     const mt=document.createElement("span"); mt.textContent=c.meaning||""; m.append(mt);
     const rp=(cleanInfo(c.info)||{}).pos; if (rp){ const pt=document.createElement("span"); pt.className="pos-tag"; pt.textContent=rp; m.append(pt); }
     const st=cardStatus(c);
+    m.append(el("span","tag kind k-"+kindOf(c), KIND_LABEL[kindOf(c)]));
     const t=document.createElement("span"); t.className="tag "+st.cls; t.textContent=st.text; m.append(t);
     if (c.sample){ const t2=document.createElement("span"); t2.className="tag"; t2.textContent="مثال"; m.append(t2); }
-    if ((selDeck==="*"||selDeck==="@learned") && deckOf(c)){ const t3=document.createElement("span"); t3.className="tag deck"; t3.textContent=deckOf(c); m.append(t3); }
+    if (isVirtualDeck(selDeck) && deckOf(c)){ const t3=document.createElement("span"); t3.className="tag deck"; t3.textContent=deckOf(c); m.append(t3); }
     if (c.learned){ const t4=document.createElement("span"); t4.className="tag good"; t4.textContent="تعلّمتها"; m.append(t4); }
     const acts=document.createElement("div"); acts.className="acts";
     const lr=document.createElement("button"); lr.className="icon-btn lrn"; lr.setAttribute("aria-pressed",String(!!c.learned));
@@ -970,16 +1304,12 @@ function renderList(){
     }
     const sp=document.createElement("button"); sp.className="icon-btn"; sp.innerHTML=ICON_SPEAK; sp.setAttribute("aria-label","اسمع "+c.word);
     sp.addEventListener("click",()=>speak(c.word));
-    const del=document.createElement("button"); del.className="icon-btn danger"; del.textContent="احذف";
-    let armed=false, armT;
-    del.addEventListener("click",()=>{
-      if(!armed){ armed=true; del.textContent="متأكد؟"; armT=setTimeout(()=>{armed=false;del.textContent="احذف";},3000); return; }
-      clearTimeout(armT); removeCard(c.id);
-    });
-    acts.append(sp,del); row.append(w,m,acts); list.append(row);
+    const ed=document.createElement("button"); ed.className="icon-btn"; ed.innerHTML=PENCIL_SVG; ed.setAttribute("aria-label","عدّل "+c.word); ed.title="عدّل أو احذف";
+    ed.addEventListener("click",()=>openEdit(c));
+    acts.append(sp,ed); row.append(w,m,acts); list.append(row);
   });
 }
-function render(){ rebuildOrder(); renderDecks(); renderStats(); renderCard(); renderList(); renderAuto(); updateAiUI(); renderProgress(); if (tab==="quiz" && !$("#quiz-setup").hidden) quizShowSetup(); }
+function render(){ rebuildOrder(); renderTypeFilter(); renderAddType(); renderDecks(); renderStats(); renderCard(); renderList(); renderAuto(); updateAiUI(); renderProgress(); if (tab==="quiz" && !$("#quiz-setup").hidden) quizShowSetup(); }
 setInterval(()=>{ if (mode!=="loading" && !flipped && !auto.on) render(); }, 30000);
 
 /* ---------- storage ---------- */
@@ -1007,20 +1337,45 @@ async function removeCard(id){
 }
 
 /* ---------- rating ---------- */
+let lastRate = null, revResult = null;
 async function rate(r){
   const c=current(); if (!c || !flipped || view!=="review" || tab!=="study") return;
   if (auto.on) stopAuto();
-  const s = schedule(c, r);
-  logDay({reviews:1, again: r===1?1:0, learned: c.srs?0:1});
+  if (seqOn) stopSpeaking();
+  revResult=null; if (say.custom) stopDict();
+  const key=SKc(c), prev=c[key]||null;
+  const s = schedule(c, r, prev);
+  const delta={reviews:1, again: r===1?1:0, learned: prev?0:1};
+  logDay(delta);
+  const patch={[key]:s};
+  if (r===1) patch.misses=(c.misses||0)+1;
+  lastRate={id:c.id, key, prev, delta, misses: r===1 ? (c.misses||0) : null};
+  pinId=null;
   const idx = cards.findIndex(x=>x.id===c.id);
-  cards[idx] = {...c, srs:s};
+  cards[idx] = {...c, ...patch};
   const q = reviewQueue().q;
   const next = q.find(x=>x.id!==c.id) || q[0] || null;
   curId = next ? next.id : null; flipped=false;
   render();
-  if (settings.auto && next) speak(next.word, true);
-  try{ await updateCard(c.id, {srs:s}); }
+  if (settings.auto && next && frontSpeakable(next)) speak(next.word, true);
+  try{ await updateCard(c.id, patch); }
   catch(e){ toast("ما انحفظ التقييم، جرب كمان مرة"); }
+}
+async function undoRate(){
+  const u=lastRate; if (!u || view!=="review" || tab!=="study") return;
+  lastRate=null;
+  if (auto.on) stopAuto();
+  const c=cards.find(x=>x.id===u.id);
+  if (!c){ renderCard(); toast("هالكرت ما عاد موجود"); return; }
+  const patch={[u.key]: u.prev};
+  if (u.misses!==null) patch.misses=u.misses;
+  const neg={}; for (const k in u.delta) neg[k]=-u.delta[k];
+  logDay(neg);
+  const idx=cards.findIndex(x=>x.id===u.id); cards[idx]={...c, ...patch};
+  pinId=u.id; curId=u.id; flipped=true;
+  render();
+  try{ await updateCard(u.id, patch); toast("رجعنا، قيّمها من جديد"); }
+  catch(e){ toast("ما زبط الرجوع، جرب كمان مرة"); }
 }
 
 /* ---------- speech ---------- */
@@ -1067,8 +1422,9 @@ function updateVoiceNote(){
   else if (ttsCap && settings.engine==="browser") n.textContent = "عم تسمع بصوت المتصفح. اختار الصوت اللي بيعجبك من القائمة.";
   else n.textContent = "صوت Claude مو متاح بهالمكان، فعم نستخدم صوت المتصفح. افتح الرابط على Chrome أو Edge على الكمبيوتر لتسمع صوت Claude.";
 }
+let seqRun=0, seqOn=false;
 function setSpeakingUI(){
-  const on = ttsState!=="idle" || browserSpeaking;
+  const on = ttsState!=="idle" || browserSpeaking || seqOn;
   $("#listen").classList.toggle("speaking", on);
   $("#stop").hidden = !on;
 }
@@ -1080,7 +1436,7 @@ function noVoice(){
 function speak(text, quiet, rateOverride){
   if (!text) return;
   if (auto.on) stopAuto();
-  const rate = rateOverride || settings.rate;
+  const rate = rateOverride || clampRate(settings.rate);
   if (tts){
     tts.speak(text,{voice:settings.voice, rate, language:curLang}).catch(e=>{
       const code = e && e.code;
@@ -1109,6 +1465,7 @@ function speak(text, quiet, rateOverride){
 }
 function stopSpeaking(){
   if (auto.on) stopAuto();
+  if (seqOn){ seqRun++; seqOn=false; markEx(-1); }
   if (tts) tts.stop().catch(()=>{});
   if (!!window.speechSynthesis) speechSynthesis.cancel();
   browserSpeaking=false; setSpeakingUI();
@@ -1217,6 +1574,12 @@ const elTts = {
 /* ---------- autoplay ---------- */
 const auto = {on:false, n:0, map:new Map(), run:0, count:0};
 const PHASE = {w:"الكلمة", m:"المعنى", e:"المثال"};
+function phaseName(c, ph){
+  const k=kindOf(c);
+  if (k==="sent") return {w:"الجملة", m:"المعنى", e:"الطريقة"}[ph];
+  if (k==="q") return {w:"السؤال", m:"المعنى", e:"الجواب"}[ph];
+  return PHASE[ph];
+}
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 /* Hidden tabs throttle timers, so pauses there are timed by playing silence through Web Audio. */
 let audioCtx = null;
@@ -1260,12 +1623,12 @@ function nextCardId(id){
 }
 const autoTotal = () => settings.autoLimit>0 ? (settings.loop ? settings.autoLimit : Math.min(settings.autoLimit, order.length)) : order.length;
 function sayLine(l, forceBrowser){
-  if (tts && !forceBrowser) return tts.speak(l.text,{voice:settings.voice, rate:settings.rate, language:l.language});
+  if (tts && !forceBrowser) return tts.speak(l.text,{voice:l.voice||settings.voice, rate:clampRate(settings.rate), language:l.language});
   if (l.language==="ar" && !arabicVoice()) return Promise.resolve();
   return new Promise((res,rej)=>{
     const en = englishVoices().find(v=>v.name===$("#voice").value) || englishVoices()[0];
     const u=new SpeechSynthesisUtterance(l.text);
-    u.lang = l.language==="ar" ? "ar" : L().tag; u.rate=settings.rate;
+    u.lang = l.language==="ar" ? "ar" : L().tag; u.rate=clampRate(settings.rate);
     const v = l.language==="ar" ? arabicVoice() : en; if (v) { try{ u.voice=v; }catch(e){} }
     let t0=0, settled=false;
     const est = Math.max(400, l.text.length/14*1000/(settings.rate||1));
@@ -1300,10 +1663,14 @@ function onAutoLine(id){
   const info = auto.map.get(id);
   if (!info || !auto.on) return;
   if (info.cardId!==curId) curId = info.cardId;
+  auto.curInfo = info;
   flipped = info.phase!=="w";
   renderCard();
+  markEx(info.phase==="e" ? info.ex : -1);
+  $("#meaning").classList.toggle("on", info.phase==="m");
+  renderCar();
   const s=$("#auto-status"); s.innerHTML="";
-  const b=document.createElement("b"); b.textContent=PHASE[info.phase]+(info.phase==="e" && info.nEx>1 ? " "+(info.ex+1)+" من "+info.nEx : "");
+  const b=document.createElement("b"); b.textContent=phaseName(cards.find(x=>x.id===info.cardId), info.phase)+(info.phase==="e" && info.nEx>1 ? " "+(info.ex+1)+" من "+info.nEx : "");
   s.append(b, info.of>1 ? " · "+info.rep+" من "+info.of : "", " · الكرت "+auto.count+" / "+(settings.loop && !settings.autoLimit ? "∞" : autoTotal()));
 }
 const canBgBrowser = () => settings.bgVoice && !ttsBlocked && !!window.speechSynthesis && englishVoices().length>0;
@@ -1361,13 +1728,14 @@ async function runAuto(run){
 }
 function startAuto(){
   let c=current(); if (!c) return;
+  if (dlg.on) stopDlg();
   if (auto.limitHit && auto.lastCard===c.id){ const nid=nextCardId(c.id); if (nid){ curId=nid; c=current(); } }
   auto.limitHit=false;
   if (!tts && (ttsBlocked || !(!!window.speechSynthesis))){ toast("الصوت مو متاح هون"); return; }
   if (!tts) speechSynthesis.cancel();
   primeAudio();
-  auto.on=true; auto.map.clear();
-  renderAuto();
+  auto.on=true; auto.map.clear(); auto.curInfo=null;
+  renderAuto(); renderCar();
   runAuto(++auto.run);
 }
 function stopAuto(silent, finished){
@@ -1378,7 +1746,7 @@ function stopAuto(silent, finished){
     if (tts) tts.stop().catch(()=>{});
     if (!!window.speechSynthesis) speechSynthesis.cancel();
   }
-  flipped=false; renderCard(); renderAuto();
+  flipped=false; auto.curInfo=null; renderCard(); renderAuto(); renderCar();
   if (finished) $("#auto-status").textContent = auto.limitHit ? "خلص، قرا "+nCards(auto.count)+". اكبس تشغيل لتكمّل." : "خلصت الكروت. اكبس تشغيل لتعيد.";
 }
 function renderAuto(){
@@ -1403,16 +1771,19 @@ function renderAuto(){
 /* ---------- navigation ---------- */
 function go(step){
   if (auto.on) stopAuto();
+  if (seqOn) stopSpeaking();
   if (!order.length) return;
   const i = order.indexOf(curId);
   curId = order[(i+step+order.length)%order.length];
   flipped=false; renderCard();
   if (settings.auto) { const c=current(); if(c) speak(c.word, true); }
 }
-function flip(){ if(!current()) return; flipped=!flipped; renderCard(); }
+function flip(){ const c=current(); if(!c) return; flipped=!flipped; renderCard(); if (flipped && settings.auto && ((isRev() && isWordCard(c)) || kindOf(c)==="sent")) speak(c.word, true); }
+/* can the front be read aloud without giving the answer away? */
+const frontSpeakable = c => kindOf(c)==="q" || (isWordCard(c) && !isRev());
 function setView(v){
   if (auto.on) stopAuto();
-  view = v==="browse" ? "browse" : "review"; settings.view=view; saveSettings();
+  view = v==="browse" ? "browse" : "review"; settings.view=view; saveSettings(); lastRate=null; pinId=null;
   ["review","browse"].forEach(k=>$("#v-"+k).setAttribute("aria-pressed",String(view===k)));
   flipped=false; curId=null; order=[];
   render();
@@ -1421,7 +1792,8 @@ function setTab(t){
   if (t===tab) return;
   if (auto.on) stopAuto();
   if (tab==="quiz") { stopDict(); stopSpeaking(); }
-  tab=t; settings.tab=t; saveSettings();
+  if (dlg.on) stopDlg();
+  tab=t; settings.tab=t; saveSettings(); pinId=null;
   flipped=false;
   if (t==="quiz") quizShowSetup();
   render();
@@ -1434,6 +1806,9 @@ function applyTab(){
   $("#stage").hidden = !cardTab;
   $("#study-controls").hidden = T!=="study";
   $("#auto-panel").hidden = T!=="listen";
+  $("#dlg-panel").hidden = T!=="listen" || !(sampleFn || (dlgStore[curLang] && dlgStore[curLang].lines));
+  if (T==="listen") loadDlg();
+  $("#dir-btn").hidden = T!=="study";
   $("#quiz").hidden = T!=="quiz";
   $("#words").hidden = T!=="words";
   $("#progress").hidden = T!=="stats";
@@ -1441,7 +1816,7 @@ function applyTab(){
 }
 
 /* ---------- quiz ---------- */
-const quiz = {type:settings.quizType, dir:settings.quizDir, count:settings.quizCount, qs:[], i:0, score:0, mistakes:[], answered:false};
+const quiz = {type:settings.quizType, dir:settings.quizDir, count:settings.quizCount, qs:[], i:0, score:0, mistakes:[], answered:false, missed:new Set()};
 const norm = s => (s||"").toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:"“”()]/g,"").replace(/\s+/g," ").trim();
 const pick = a => a[Math.floor(Math.random()*a.length)];
 function shuffled_(a){ a=[...a]; for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
@@ -1466,32 +1841,40 @@ function quizShowSetup(){
   $("#dir-field").hidden = quiz.type!=="mc";
   $("#say-ex-field").hidden = quiz.type!=="say"; $("#say-ex").checked = !!settings.sayExample;
   $("#quiz-dir").value = quiz.dir; $("#quiz-count").value = String(quiz.count);
-  const n=deckCards().length, mc=quiz.type==="mc";
+  const cz=quiz.type==="cloze";
+  const pool=deckBase().filter(isWordCard);
+  const n=cz ? pool.filter(c=>clozeOptions(c).length).length : pool.length, mc=quiz.type==="mc";
   $("#qtype-say").disabled = !dict;
   $("#say-desc").textContent = dict ? "بتلفظ الكلمة بصوتك، والتطبيق بيقلك إذا انفهمت صح" : "بدها ميكروفون: افتح الصفحة على Chrome أو Edge بالكمبيوتر";
   if (quiz.type==="say" && !dict){ quiz.type="mc"; document.querySelectorAll(".qtype").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.type===quiz.type))); $("#dir-field").hidden=false; }
   $("#quiz-start").disabled = mode==="loading" || n<(mc?2:1);
   $("#quiz-note").textContent = mode==="loading" ? "عم نحمّل الكروت…" :
-    !n ? "ضيف كلمات أول شي لتقدر تختبر حالك." :
+    !n ? (cz ? "ما في أمثلة بتنفع لهالاختبار بهالمجموعة. خلّي Claude يكمّل الأمثلة من قسم «الكلمات»." : "ضيف كلمات أول شي لتقدر تختبر حالك.") :
+    cz ? "بتشوف جملة من أمثلتك والكلمة مخبّاية. اكتبها بالشكل اللي بتجي فيه بالجملة ("+n+(n>2&&n<11?" كروت":" كرت")+" فيهم أمثلة بتنفع)." :
     mc && n<2 ? "بدك كرتين عالأقل لهالاختبار." :
     mc && n<4 ? "عندك "+n+" كروت بس، فرح تكون الخيارات أقل من 4." :
     quiz.type==="say" ? "الميكروفون بيكتب اللي سمعه، والتطبيق بيقارنه بالكلمة. هيك بتعرف إذا لفظك مفهوم، بس هاد مش تقييم دقيق لكل حرف." :
-    "الأسئلة بتنختار عشوائي من كروتك (عندك "+n+(n>2&&n<11?" كروت":" كرت")+").";
+    "الأسئلة بتنختار عشوائي من كروت الكلمات (عندك "+n+(n>2&&n<11?" كروت":" كرت")+"). كروت الجمل والأسئلة بتتمرّن عليها بقسم «ادرس».";
 }
 function startQuiz(list){
-  let qs = shuffled_(list && list.length ? list : deckCards());
+  let qs = shuffled_(list && list.length ? list : deckBase().filter(isWordCard));
+  if (quiz.type==="cloze") qs = qs.filter(c=>clozeOptions(c).length);
   if (!list && quiz.count>0) qs = qs.slice(0, quiz.count);
   if (!qs.length) return;
-  Object.assign(quiz, {qs, i:0, score:0, mistakes:[]});
+  Object.assign(quiz, {qs, i:0, score:0, mistakes:[], missed:new Set()});
   $("#quiz-setup").hidden=true; $("#quiz-end").hidden=true; $("#quiz-run").hidden=false;
   showQuestion();
+}
+function quizMiss(c){
+  const cur=cards.find(x=>x.id===c.id); if (!cur || quiz.missed.has(c.id)) return;
+  quiz.missed.add(c.id); updateCard(c.id,{misses:(cur.misses||0)+1}).catch(()=>{});
 }
 function listenBtn(text){
   const b=document.createElement("button"); b.type="button"; b.className="icon-btn";
   b.innerHTML=ICON_SPEAK+"<span>اسمع</span>"; b.addEventListener("click",()=>speak(text,true)); return b;
 }
 function showQuestion(){
-  const c=quiz.qs[quiz.i]; quiz.answered=false;
+  const c=quiz.qs[quiz.i]; quiz.answered=false; quiz.cl=null;
   stopDict(); resetSay(); say.sentDone=false; say.phase="word"; say.sent=null;
   $("#q-say").hidden = quiz.type!=="say";
   $("#q-progress").textContent = "سؤال "+(quiz.i+1)+" من "+quiz.qs.length;
@@ -1507,6 +1890,7 @@ function showQuestion(){
     say.phase="word"; renderSayPrompt(c);
     return;
   }
+  if (quiz.type==="cloze"){ showCloze(c); return; }
   if (quiz.type==="mc"){
     $("#q-typeform").hidden=true; opts.hidden=false;
     const w2m = quiz.dir==="w2m", key = w2m ? "meaning" : "word";
@@ -1516,7 +1900,8 @@ function showQuestion(){
     P.append(label,big);
     if (w2m) P.append(listenBtn(c.word));
     const seen=new Set([norm(c[key])]), distract=[];
-    for (const o of shuffled_((deckCards().length>=4 ? deckCards() : langCards()).filter(x=>x.id!==c.id))){
+    const qp=deckBase().filter(isWordCard);
+    for (const o of shuffled_((qp.length>=4 ? qp : langCards().filter(isWordCard)).filter(x=>x.id!==c.id))){
       if (distract.length>=3) break;
       const k=norm(o[key]); if (k && !seen.has(k)){ seen.add(k); distract.push(o); }
     }
@@ -1542,7 +1927,7 @@ function showQuestion(){
     const hint=document.createElement("div"); hint.className="q-hint"; hint.hidden=true; hint.textContent=c.meaning;
     b3.addEventListener("click",()=>{ hint.hidden=false; b3.hidden=true; });
     row.append(b1,b2,b3); P.append(label,row,hint);
-    const inp=$("#q-input"); inp.value=""; inp.disabled=false; inp.focus({preventScroll:true});
+    const inp=$("#q-input"); inp.value=""; inp.disabled=false; inp.lang=curLang; inp.placeholder="اكتب اللي سمعته"; inp.focus({preventScroll:true});
     speak(c.word,true);
   }
 }
@@ -1552,7 +1937,7 @@ function showFeedback(ok, c, extra){
   f.append(b);
   if (extra) f.append(extra);
   else { const s=document.createElement("div"); const w=document.createElement("span"); w.className="en"; w.textContent=c.word; s.append(w," = "+(c.meaning||"")); f.append(s); }
-  if (ok) quiz.score++; else quiz.mistakes.push(c);
+  if (ok) quiz.score++; else { quiz.mistakes.push(c); quizMiss(c); }
   logDay({quiz:1, quizOk: ok?1:0});
   $("#q-score").textContent = "صح: "+quiz.score;
   const nx=$("#q-next"); nx.hidden=false;
@@ -1572,6 +1957,7 @@ $("#q-typeform").addEventListener("submit", e=>{
   if (quiz.answered) return;
   const c=quiz.qs[quiz.i], raw=$("#q-input").value;
   if (!raw.trim()) return;
+  if (quiz.type==="cloze"){ answerCloze(raw, false); return; }
   quiz.answered=true; $("#q-input").disabled=true;
   const a=norm(raw), target=norm(c.word), ok = a===target;
   const extra=document.createElement("div"); extra.style.display="flex"; extra.style.flexDirection="column"; extra.style.gap="2px";
@@ -1649,7 +2035,7 @@ function fillDeckOptions(sel, withAll, value){
   sel.innerHTML="";
   const add=(v,l)=>{ const o=document.createElement("option"); o.value=v; o.textContent=l; sel.append(o); };
   const lc=langCards();
-  if (withAll){ add("*", "الكل ("+lc.length+")"); add("@learned", "★ الكلمات اللي تعلّمتها ("+lc.filter(c=>c.learned).length+")"); }
+  if (withAll){ add("*", "الكل ("+lc.length+")"); add("@learned", "★ الكلمات اللي تعلّمتها ("+lc.filter(c=>c.learned).length+")"); add("@hard", "▲ الكلمات الصعبة ("+lc.filter(isHard).length+")"); }
   add("", "عام ("+lc.filter(c=>!deckOf(c)).length+")");
   allDecks().forEach(d=>add(d, d+" ("+lc.filter(c=>deckOf(c)===d).length+")"));
   if (!withAll) add("__new", "+ مجموعة جديدة…");
@@ -1657,14 +2043,14 @@ function fillDeckOptions(sel, withAll, value){
 }
 let addDeckChoice = null;
 function renderDecks(){
-  if (selDeck!=="*" && selDeck!=="@learned" && selDeck!=="" && !allDecks().includes(selDeck) && mode!=="loading") selDeck="*";
+  if (!isVirtualDeck(selDeck) && selDeck!=="" && !allDecks().includes(selDeck) && mode!=="loading") selDeck="*";
   fillDeckOptions($("#deck-sel"), true, selDeck);
-  const addDefault = addDeckChoice!==null && addDeckChoice!=="__new" ? addDeckChoice : ((selDeck==="*"||selDeck==="@learned") ? "" : selDeck);
+  const addDefault = addDeckChoice!==null && addDeckChoice!=="__new" ? addDeckChoice : (isVirtualDeck(selDeck) ? "" : selDeck);
   if ($("#add-deck").value!=="__new") fillDeckOptions($("#add-deck"), false, addDefault);
   if ($("#deck-panel").hidden) return;
   const L=$("#deck-list"); L.innerHTML="";
   const row=(name, editable)=>{
-    const list= name==="@learned" ? langCards().filter(c=>c.learned) : langCards().filter(c=>deckOf(c)===name);
+    const list= name==="@learned" ? langCards().filter(c=>c.learned) : name==="@hard" ? langCards().filter(isHard) : langCards().filter(c=>deckOf(c)===name);
     const r=document.createElement("div"); r.className="drow";
     const n=document.createElement("span"); n.className="dname"; n.textContent=deckLabel(name);
     const meta=document.createElement("span"); meta.className="dmeta";
@@ -1695,6 +2081,7 @@ function renderDecks(){
     L.append(r);
   };
   row("@learned", false);
+  row("@hard", false);
   row("", false);
   allDecks().forEach(d=>row(d, true));
 }
@@ -1705,7 +2092,7 @@ async function saveDecks(names){
 }
 function setDeck(d){
   if (auto.on) stopAuto();
-  selDeck=d; settings.deck=d; saveSettings(); addDeckChoice=null;
+  selDeck=d; settings.deck=d; saveSettings(); addDeckChoice=null; lastRate=null; pinId=null;
   curId=null; flipped=false;
   if (tab==="quiz") quizShowSetup();
   render();
@@ -1771,7 +2158,10 @@ const dayDirty = new Set(); let dayWriting = false;
 function logDay(delta){
   const id=isoDay(Date.now());
   const cur={...(days[id]||{})};
-  for (const k in delta) cur[k]=(cur[k]||0)+delta[k];
+  for (const k in delta) cur[k]=Math.max(0,(cur[k]||0)+delta[k]);
+  const by={...(cur.by||{})}, bl={...(by[curLang]||{})};
+  for (const k in delta) bl[k]=Math.max(0,(bl[k]||0)+delta[k]);
+  by[curLang]=bl; cur.by=by;
   days={...days, [id]:cur};
   if (mode!=="live"){ try{ localStorage.setItem("fc-days", JSON.stringify(days)); }catch(e){} return; }
   dayDirty.add(id); flushDays();
@@ -1782,6 +2172,8 @@ async function flushDays(){
     while (dayDirty.size){ const id=[...dayDirty][0]; dayDirty.delete(id); await db.doc("days/"+id).set(days[id]); }
   }catch(e){} finally{ dayWriting=false; }
 }
+/* days logged before languages were split have no "by"; they were all English */
+const dv = (x,k) => !x ? 0 : x.by ? ((x.by[curLang]||{})[k]||0) : (curLang==="en" ? (x[k]||0) : 0);
 const activeDay = id => { const x=days[id]; return !!x && ((x.reviews||0)+(x.quiz||0))>0; };
 function streakCount(){
   const d=new Date(); let n=0;
@@ -1830,7 +2222,8 @@ function renderProgress(){
   if (tab!=="stats" || $("#progress").hidden) return;
   const dc=deckCards(), today=isoDay(Date.now());
   $("#k-streak").textContent=streakCount();
-  $("#k-today").textContent=(days[today]?.reviews||0);
+  $("#k-today").textContent=dv(days[today],"reviews");
+  $("#chart-days-sub").textContent = L().flag+" "+L().name+" بس، كل المجموعات · مرّق على العمود لتشوف الرقم";
   $("#k-mastered").textContent=dc.filter(isMastered).length;
   $("#k-total").textContent=dc.length;
   $("#k-total-label").textContent = selDeck==="*" ? "كلمة بكل المجموعات" : "كلمة بـ«"+deckLabel(selDeck)+"»";
@@ -1838,10 +2231,10 @@ function renderProgress(){
   const series=[];
   for (let i=29;i>=0;i--){
     const d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-i);
-    const id=isoDay(d.getTime()), x=days[id]||{}, v=x.reviews||0;
+    const id=isoDay(d.getTime()), x=days[id], v=dv(x,"reviews"), xq=dv(x,"quiz");
     const label = i===0 ? "اليوم" : (i%7===0 ? d.getDate()+"/"+(d.getMonth()+1) : "");
     const dateTxt = i===0 ? "اليوم" : i===1 ? "مبارح" : d.getDate()+"/"+(d.getMonth()+1);
-    series.push({v, label, dim:i!==0, showVal:i===0, tip: dateTxt+": "+(v ? nRev(v) : "ما في مراجعات")+(x.quiz ? " · "+x.quiz+" سؤال اختبار" : "")});
+    series.push({v, label, dim:i!==0, showVal:i===0, tip: dateTxt+": "+(v ? nRev(v) : "ما في مراجعات")+(xq ? " · "+xq+" سؤال اختبار" : "")});
   }
   barChart($("#chart-days"), series, {label:"عدد المراجعات بكل يوم من آخر 30 يوم", height:150});
   // card states
@@ -1871,7 +2264,7 @@ function renderProgress(){
   barChart($("#chart-forecast"), fc, {label:"عدد الكروت المستحقة للمراجعة بكل يوم من الأسبوع الجاي", height:140});
   // accuracy
   let rv=0, ag=0, qz=0, qo=0;
-  for (let i=0;i<30;i++){ const d=new Date(); d.setDate(d.getDate()-i); const x=days[isoDay(d.getTime())]; if (x){ rv+=x.reviews||0; ag+=x.again||0; qz+=x.quiz||0; qo+=x.quizOk||0; } }
+  for (let i=0;i<30;i++){ const d=new Date(); d.setDate(d.getDate()-i); const x=days[isoDay(d.getTime())]; if (x){ rv+=dv(x,"reviews"); ag+=dv(x,"again"); qz+=dv(x,"quiz"); qo+=dv(x,"quizOk"); } }
   const parts=[];
   if (rv) parts.push("بآخر 30 يوم تذكّرت "+Math.round((rv-ag)/rv*100)+"% من الكروت اللي راجعتها");
   if (qz) parts.push("وجاوبت صح على "+Math.round(qo/qz*100)+"% من أسئلة الاختبار");
@@ -1902,9 +2295,18 @@ function renderHeard(){
 }
 function setupDictation(d){
   dict=d;
-  d.onPartial(({text})=>{ say.partial=text||""; renderHeard(); });
+  d.onPartial(({text})=>{ say.partial=text||""; if (say.custom){ say.custom.partial((say.heard+" "+say.partial).trim()); return; } renderHeard(); });
   d.onFinal(({text})=>{
-    say.heard=(say.heard+(text||"")).trim(); say.partial=""; renderHeard();
+    say.heard=(say.heard+(text||"")).trim(); say.partial="";
+    if (say.custom){
+      say.custom.partial(say.heard);
+      if (!say.heard || !d.active()) return;
+      clearTimeout(say.quiet);
+      const got=say.heard.split(/\s+/).length;
+      say.quiet=setTimeout(()=>{ if (d.active()) d.stop().catch(()=>{}); }, got>=(say.custom.words||1) ? 350 : (say.custom.quiet||1500));
+      return;
+    }
+    renderHeard();
     if (!say.heard || !d.active()) return;
     if (say.phase==="sentence"){
       clearTimeout(say.quiet);
@@ -1914,6 +2316,20 @@ function setupDictation(d){
     } else d.stop().catch(()=>{});
   });
   d.onState(({state, reason})=>{
+    if (say.custom){
+      say.custom.state(state);
+      if (state!=="idle") return;
+      clearTimeout(say.timer); clearTimeout(say.quiet);
+      const cb=say.custom; say.custom=null; say.waiting=false;
+      if (!say.heard){
+        if (reason==="not_granted") toast("الميكروفون مسكّر لهالصفحة، فيك ترجّعه من قائمة الأذونات");
+        else if (reason==="unavailable") dictUnavailable();
+        else if (reason==="rate_limited") toast("الميكروفون مشغول، استنى شوي وجرب");
+        else if (reason==="upstream_error") toast("صار في مشكلة بالميكروفون، جرب كمان مرة");
+      }
+      cb.done(say.heard, reason);
+      return;
+    }
     renderMic(state);
     if (state!=="idle") return;
     clearTimeout(say.timer);
@@ -1954,6 +2370,37 @@ function micClick(){
    });
 }
 $("#mic").addEventListener("click", micClick);
+function micErr(c){
+  if (c==="not_granted") toast("الميكروفون مسكّر لهالصفحة، فيك ترجّعه من قائمة الأذونات");
+  else if (c==="dismissed") toast("لازم تسمح بالميكروفون لتحكي");
+  else if (c==="unavailable") dictUnavailable();
+  else if (c==="rate_limited") toast("الميكروفون مشغول، استنى شوي وجرب");
+  else if (c==="no_gesture") toast("اكبس الميكروفون كمان مرة");
+  else if (c!=="stopped") toast("ما اشتغل الميكروفون، جرب كمان مرة");
+}
+/* listen for one short answer; must be called straight from a click */
+function listenFor(custom){
+  if (!dict) return;
+  if (dict.active()){ dict.stop().catch(()=>{}); return; }
+  if (tts) tts.stop().catch(()=>{});
+  if (!!window.speechSynthesis) speechSynthesis.cancel();
+  say.heard=""; say.partial=""; say.waiting=true; say.custom=custom;
+  const p = say.useLang ? dict.start({language:curLang}) : dict.start();
+  const maxMs=custom.max||8000;
+  p.then(()=>{ clearTimeout(say.timer); say.timer=setTimeout(()=>{ if (dict && dict.active()) dict.stop().catch(()=>{}); }, maxMs); })
+   .catch(e=>{ say.waiting=false; const cb=say.custom; say.custom=null; if (cb) cb.state("idle"); micErr(e&&e.code); });
+}
+/* compare a spoken or typed answer with a word, ignoring articles and "at"/"to" */
+const LEAD = {da:/^(at|en|et)\s+/, en:/^(to|a|an|the)\s+/, de:/^(der|die|das|ein|eine|zu)\s+/, sv:/^(att|en|ett)\s+/, nb:/^(å|en|ei|et)\s+/, nl:/^(de|het|een|te)\s+/, fr:/^(le|la|les|un|une|se|s'|l')\s*/, es:/^(el|la|los|las|un|una)\s+/, it:/^(il|lo|la|i|gli|le|un|una|l')\s*/, pt:/^(o|a|os|as|um|uma)\s+/};
+const coreOf = t => norm(t).replace(LEAD[curLang]||/^$/, "").trim();
+function wordMatch(heard, word){
+  const h=coreOf(heard), w=coreOf(word);
+  if (!h || !w) return "no";
+  if (h===w || norm(heard)===norm(word)) return "ok";
+  if ((" "+h+" ").includes(" "+w+" ")) return "ok";
+  if (w.length>4 && lev(h,w)<=1) return "close";
+  return "no";
+}
 function sayExamples(c){ return examplesOf(c).filter(e=>e.en.split(/\s+/).length>1); }
 function sayHasExample(c){ return settings.sayExample && sayExamples(c).length>0; }
 function renderSayPrompt(c){
@@ -2059,7 +2506,7 @@ function evaluateSay(){
   if (box) f.append(box);
   if (first){
     quiz.answered=true;
-    if (ok) quiz.score++; else quiz.mistakes.push(c);
+    if (ok) quiz.score++; else { quiz.mistakes.push(c); quizMiss(c); }
     logDay({quiz:1, quizOk: ok?1:0, said:1});
     $("#q-score").textContent="صح: "+quiz.score;
     const nx=$("#q-next"); nx.hidden=false; nx.textContent = quiz.i+1<quiz.qs.length ? "الكلمة الجاية" : "شوف النتيجة";
@@ -2093,28 +2540,61 @@ $("#reveal").addEventListener("click", ()=>{ flipped=true; renderCard(); });
 document.querySelectorAll(".rate").forEach(b=>b.addEventListener("click",()=>rate(+b.dataset.r)));
 $("#next").addEventListener("click", ()=>go(1));
 $("#prev").addEventListener("click", ()=>go(-1));
-$("#listen").addEventListener("click", ()=>{ const c=current(); if(c) speak(c.word); });
-$("#listen-ex").addEventListener("click", ()=>{ const c=current(); const exs=examplesOf(c); if (exs.length) speakSeq(exs.map(e=>e.en)); });
-$("#learned-btn").addEventListener("click", ()=>{ const c=current(); if (c) toggleLearned(c); });
-function speakSeq(texts){
-  if (auto.on) stopAuto();
-  if (tts){
-    tts.speak(texts.map(t=>({text:t, language:curLang})), {voice:settings.voice, rate:settings.rate}).catch(e=>{
-      const code=e&&e.code;
-      const em = elErr(code); if (em){ toast(em); return; }
-      if (code==="not_granted"||code==="unavailable"){ tts=null; ttsBlocked=code==="not_granted"; fillVoiceSelect(); updateVoiceNote(); }
-      else if (code==="rate_limited") toast("طلبات كتير، استنى شوي وجرب");
-      else if (code!=="stopped") toast("ما زبط الصوت، جرب كمان مرة");
-    });
+$("#listen").addEventListener("click", ()=>{
+  const c=current(); if (!c) return;
+  if ($("#listen").dataset.lock){ toast("قول الفكرة "+L().adj+" أول، بعدين اقلب الكرت واسمعها"); return; }
+  speak(c.word);
+});
+/* delete straight from the card, with a second tap to confirm */
+let delArm=null;
+function disarmDel(){ if (delArm){ clearTimeout(delArm.t); delArm=null; } const b=$("#del-btn"); b.classList.remove("armed"); $("#del-label").textContent="احذف"; }
+$("#del-btn").addEventListener("click", async ()=>{
+  const c=current(); if (!c) return;
+  if (!delArm || delArm.id!==c.id){
+    disarmDel();
+    delArm={id:c.id, t:setTimeout(disarmDel, 4000)};
+    $("#del-btn").classList.add("armed"); $("#del-label").textContent="متأكد؟ اكبس كمان مرة";
     return;
   }
-  if (ttsBlocked || !(!!window.speechSynthesis)) return;
-  speechSynthesis.cancel();
-  const v = englishVoices().find(v=>v.name===$("#voice").value) || englishVoices()[0];
-  texts.forEach((t,i)=>{ const u=new SpeechSynthesisUtterance(t); u.lang=L().tag; u.rate=settings.rate; if (v) { try{ u.voice=v; }catch(e){} }
-    if (i===0) u.onstart=()=>{browserSpeaking=true;setSpeakingUI();};
-    if (i===texts.length-1) u.onend=u.onerror=()=>{browserSpeaking=false;setSpeakingUI();};
-    speechSynthesis.speak(u); });
+  disarmDel();
+  if (auto.on) stopAuto();
+  const i=order.indexOf(c.id);
+  const nxt = order[i+1] ?? (i>0 ? order[i-1] : null);
+  curId = nxt; flipped=false; revResult=null;
+  if (lastRate && lastRate.id===c.id) lastRate=null;
+  await removeCard(c.id);
+  render();
+});
+$("#listen-ex").addEventListener("click", ()=>{ const c=current(); const exs=examplesOf(c); if (exs.length) speakSeq(exs.map(e=>e.en)); });
+$("#learned-btn").addEventListener("click", ()=>{ const c=current(); if (c) toggleLearned(c); });
+/* examples one by one, with a real pause between them */
+function markEx(i){ document.querySelectorAll("#ex-list .ex-item").forEach((n,k)=>n.classList.toggle("on", k===i)); }
+async function speakSeq(texts){
+  if (auto.on) stopAuto();
+  if (dlg.on) stopDlg();
+  if (!tts && (ttsBlocked || !window.speechSynthesis)){ noVoice(); return; }
+  if (tts) tts.stop().catch(()=>{}); else speechSynthesis.cancel();
+  primeAudio();
+  const run=++seqRun, pause=Math.max(2, settings.gap||0)*1000;
+  seqOn=true; setSpeakingUI();
+  try{
+    for (let i=0;i<texts.length;i++){
+      if (run!==seqRun) return;
+      markEx(i);
+      await sayLine({text:texts[i], language:curLang});
+      if (run!==seqRun) return;
+      if (i<texts.length-1){ markEx(-1); await wait(pause); }
+    }
+  }catch(e){
+    if (run!==seqRun) return;
+    const code=e&&e.code;
+    const em = elErr(code); if (em){ toast(em); return; }
+    if (code==="not_granted"||code==="unavailable"){ tts=null; ttsBlocked=code==="not_granted"; fillVoiceSelect(); updateVoiceNote(); }
+    else if (code==="rate_limited") toast("طلبات كتير، استنى شوي وجرب");
+    else if (code!=="stopped") toast("ما زبط الصوت، جرب كمان مرة");
+  }finally{
+    if (run===seqRun){ seqOn=false; markEx(-1); setSpeakingUI(); }
+  }
 }
 async function toggleLearned(c){
   const on=!c.learned;
@@ -2139,15 +2619,44 @@ $("#new-per-day").addEventListener("change",e=>{
   let n=parseInt(e.target.value,10); if (!Number.isFinite(n) || n<1) n=1; if (n>999) n=999;
   e.target.value=String(n); settings.newPerDay=n; saveSettings(); render(); toast("صار "+n+" كلمة جديدة باليوم");
 });
+$("#new-per-day-sq").value=String(settings.newPerDaySQ);
+$("#new-per-day-sq").addEventListener("change",e=>{
+  let n=parseInt(e.target.value,10); if (!Number.isFinite(n) || n<0) n=0; if (n>999) n=999;
+  e.target.value=String(n); settings.newPerDaySQ=n; saveSettings(); render(); toast("صار "+n+" جمل وأسئلة جديدة باليوم");
+});
 $("#auto-limit").value = settings.autoLimit>0 ? String(settings.autoLimit) : "";
 $("#auto-limit").addEventListener("change",e=>{
   let n=parseInt(e.target.value,10); if (!Number.isFinite(n) || n<1) n=0; if (n>9999) n=9999;
   e.target.value = n ? String(n) : ""; settings.autoLimit=n; saveSettings(); renderAuto();
 });
 $("#voice").addEventListener("change",e=>{ if(tts===elTts) settings.elVoice=e.target.value; else if(tts) settings.voice=e.target.value; else settings.browserVoices={...(settings.browserVoices||{}), [curLang]:e.target.value}; saveSettings(); const c=current(); if(c) speak(c.word); });
-$("#rate").addEventListener("change",e=>{ settings.rate=parseFloat(e.target.value); saveSettings(); });
+/* speech rate: a slider from slow to fast, shown as a number */
+function rateBounds(){ return (tts && tts===ttsCap) ? [0.7,1.5] : [0.5,2]; }
+function clampRate(r){ const [a,b]=rateBounds(); r=+r||1; return Math.min(b, Math.max(a, r)); }
+function rateWord(r){ return r<0.8 ? "بطيء" : r<0.95 ? "أبطأ شوي" : r<=1.05 ? "عادي" : r<=1.3 ? "أسرع شوي" : "سريع"; }
+const fmtRate = r => (Math.round(r*100)/100).toFixed(2).replace(/0$/,"")+"×";
+function renderRate(){
+  const [a,b]=rateBounds(), r=clampRate(settings.rate);
+  document.querySelectorAll(".rate-range").forEach(x=>{ x.min=String(a); x.max=String(b); x.value=String(r); x.setAttribute("aria-valuetext", fmtRate(r)+" "+rateWord(r)); });
+  document.querySelectorAll("[data-rate-val]").forEach(x=>x.textContent="⁦"+fmtRate(r)+"⁩ · "+rateWord(r));
+  document.querySelectorAll("[data-rate-num]").forEach(x=>x.textContent=fmtRate(r));
+  document.querySelectorAll("[data-rate-min]").forEach(x=>x.textContent=a+"×");
+  document.querySelectorAll("[data-rate-max]").forEach(x=>x.textContent=b+"×");
+}
+let ratePrevT=null;
+function setSpeechRate(r, preview){
+  settings.rate=Math.round(clampRate(r)*100)/100;
+  renderRate(); saveSettings();
+  if (ttsCap && tts===ttsCap){ try{ const p=ttsCap.setRate && ttsCap.setRate(settings.rate); if (p && p.catch) p.catch(()=>{}); }catch(e){} }
+  if (preview){ clearTimeout(ratePrevT); ratePrevT=setTimeout(()=>{ if (auto.on || seqOn || dlg.on || !$("#car").hidden) return; const c=current(); if (c) speak(c.word, true); }, 400); }
+}
+document.querySelectorAll(".rate-range").forEach(x=>{
+  x.addEventListener("input", ()=>setSpeechRate(x.value, false));
+  x.addEventListener("change", ()=>setSpeechRate(x.value, true));
+});
+document.querySelectorAll("[data-rate-step]").forEach(b=>b.addEventListener("click", ()=>setSpeechRate(clampRate(settings.rate)+parseFloat(b.dataset.rateStep), true)));
 $("#auto").addEventListener("change",e=>{ settings.auto=e.target.checked; saveSettings(); });
-$("#rate").value = String(settings.rate); if(!$("#rate").value) $("#rate").value="1";
+renderRate();
 $("#auto").checked = !!settings.auto;
 $("#auto-btn").addEventListener("click", ()=>{ auto.on ? stopAuto() : startAuto(); });
 [["#word-reps","wordReps"],["#ex-reps","exReps"],["#gap","gap"]].forEach(([s,k])=>{
@@ -2170,8 +2679,9 @@ $("#add-form").addEventListener("submit", async e=>{
     return;
   }
   if ($("#add-deck").value==="__new"){ toast("اكتب اسم المجموعة الجديدة واكبس «اعمل المجموعة» أول"); $("#add-deck-new").focus(); return; }
+  if (filledFor && filledFor.k!==norm(w)){ toast("المعنى والأمثلة لكلمة «"+filledFor.w+"». اكبس «عبّيلي من جديد» لتنكتب للكلمة الجديدة"); $("#ai-fill").focus(); return; }
   const inf = pendingInfo && pendingInfo.word===norm(w) ? pendingInfo.info : null;
-  try{ await addCard(w,m,exs,inf); pendingInfo=null; ["#in-word","#in-meaning","#in-ex-0","#in-ar-0","#in-ex-1","#in-ar-1","#in-ex-2","#in-ar-2"].forEach(s=>$(s).value=""); $("#in-word").focus(); toast("انضاف الكرت لـ«"+deckLabel($("#add-deck").value)+"»"); }
+  try{ await addCard(w,m,exs,inf); pendingInfo=null; filledFor=null; markStale(); $("#ar-options").innerHTML=""; $("#ar-text").value=""; $("#ar-status").textContent=""; ["#in-word","#in-meaning","#in-ex-0","#in-ar-0","#in-ex-1","#in-ar-1","#in-ex-2","#in-ar-2"].forEach(s=>$(s).value=""); $("#in-word").focus(); toast("انضاف الكرت لـ«"+deckLabel($("#add-deck").value)+"»"); }
   catch(err){ toast(err && err.code==="quota_exceeded" ? "صار في كروت كتير، احذف شي قديم" : "ما زبطت الإضافة، جرب كمان مرة"); }
 });
 function parseLine(line){
@@ -2237,7 +2747,10 @@ ${lines}`;
     return {word: str(r.word) || it.word, meaning: it.meaning || str(r.meaning), examples: merged.slice(0,3), info: cleanInfo(r.info)};
   });
 }
-function missingCards(){ return langCards().filter(c=>{ const ex=examplesOf(c); return !c.meaning || ex.length<3 || ex.some(e=>!e.ar) || !fullInfo(c); }); }
+function missingCards(){ return langCards().filter(c=>{ const ex=examplesOf(c), k=kindOf(c);
+  if (k==="sent") return !c.meaning || ex.length<3;
+  if (k==="q") return !c.meaning || ex.length<2;
+  return !c.meaning || ex.length<3 || ex.some(e=>!e.ar) || !fullInfo(c); }); }
 function fullInfo(c){ const i=cleanInfo(c.info); if (!(i && i.pos && (i.usage || i.pron))) return false; return !(i.collocations.length && !i.collocations.some(o=>o.note)); }
 const REGS={"رسمي":"formal","عادي":"neutral","عامّي":"casual","عامي":"casual","سلانغ":"slang"};
 function cleanInfo(x){
@@ -2252,7 +2765,8 @@ function cleanInfo(x){
 }
 function updateAiUI(){
   const on = !!sampleFn;
-  $("#ai-fill").hidden = !on; $("#ai-note").hidden = !on;
+  $("#ai-fill").hidden = !on; $("#ai-note").hidden = !on; $("#ar-ask").hidden = !on || addType!=="word";
+  $("#ar-label").textContent = "ما بتعرف الكلمة "+L().adj+"؟ اكتب بالعربي شو بدك تقول";
   $("#bulk-label").textContent = on
     ? "كل كلمة بسطر. اكتب الكلمة بس وClaude بيعبّي المعنى و3 أمثلة، أو اكتب المعنى بنفسك: الكلمة - المعنى"
     : "كل كلمة بسطر: الكلمة - المعنى (وإذا بدك أمثلة: الكلمة | المعنى | مثال 1 | مثال 2 | مثال 3)";
@@ -2265,6 +2779,7 @@ async function aiFillSingle(){
   const w=$("#in-word").value.trim();
   if (!w){ toast("اكتب الكلمة أول"); $("#in-word").focus(); return; }
   const btn=$("#ai-fill"); if (btn.disabled) return;
+  if (filledFor && filledFor.k!==norm(w)) clearFilled();
   btn.disabled=true; $("#ai-fill-label").textContent="عم يكتب…";
   try{
     const have=[0,1,2].map(i=>({en:$("#in-ex-"+i).value.trim(), ar:$("#in-ar-"+i).value.trim()})).filter(e=>e.en);
@@ -2273,13 +2788,91 @@ async function aiFillSingle(){
     if (!$("#in-meaning").value.trim()) $("#in-meaning").value=r.meaning;
     r.examples.forEach((e,i)=>{ $("#in-ex-"+i).value=e.en; if (e.ar) $("#in-ar-"+i).value=e.ar; });
     pendingInfo = r.info ? {word:norm(r.word||w), info:r.info} : null;
+    filledFor = {k:norm(r.word||w), w:r.word||w};
     $("#add-submit").focus({preventScroll:true});
   }catch(e){ aiError(e); }
-  finally{ btn.disabled=false; $("#ai-fill-label").textContent="عبّيلي"; }
+  finally{ btn.disabled=false; $("#ai-fill-label").textContent="عبّيلي"; markStale(); }
 }
 $("#ai-fill").addEventListener("click", aiFillSingle);
+$("#in-word").addEventListener("input", markStale);
+
+/* ---------- from Arabic: suggest words for what you want to say ---------- */
+let arCtl=null;
+async function suggestFromArabic(){
+  const text=$("#ar-text").value.trim();
+  if (!text){ toast("اكتب بالعربي شو بدك تقول"); $("#ar-text").focus(); return; }
+  if (!sampleFn) return;
+  if (arCtl){ arCtl.abort(); }
+  const ctl=new AbortController(); arCtl=ctl;
+  const btn=$("#ar-go"); btn.disabled=true; $("#ar-go-label").textContent="عم يفكّر…"; $("#ar-status").textContent="";
+  $("#ar-options").innerHTML="";
+  const LN=L().en;
+  const prompt=`An Arabic speaker who speaks the Levantine (Syrian) dialect lives in Denmark and is learning ${LN}. He describes in Arabic something he wants to be able to say:
+"""${text.slice(0,600)}"""
+Suggest 3 to 5 different ${LN} options he could learn as one flashcard each. Each option must be a single word or a short chunk of 2 to 6 words that native speakers really use for this idea, not a long sentence. Make the options genuinely different: for example a neutral everyday one, a casual spoken one, a more formal one, or ones with different nuances. Write ${LN} as it is really spoken today.
+Reply with only a JSON array of objects, best option first:
+[{"w": "the ${LN} word or chunk in its dictionary form${curLang==="da" ? " (nouns with en/et, verbs with at)" : ""}", "meaning": "short Arabic meaning, 1 to 6 words", "register": "one of رسمي, عادي, عامّي, سلانغ", "note": "a few simple Levantine Arabic words on when to use it and how it differs from the other options", "example": "one short natural ${LN} sentence that uses it to say what he described", "exampleAr": "its Levantine Arabic translation"}]`;
+  try{
+    const res=await sampleFn.json(prompt,{modelTier:"quick", signal:ctl.signal});
+    if (arCtl!==ctl) return;
+    const str=v=>typeof v==="string" ? v.trim().slice(0,300) : "";
+    const opts=(Array.isArray(res)?res:[]).map(o=>({w:str(o&&o.w), meaning:str(o&&o.meaning), register:str(o&&o.register), note:str(o&&o.note), example:str(o&&o.example), exampleAr:str(o&&o.exampleAr)})).filter(o=>o.w).slice(0,5);
+    if (!opts.length){ $("#ar-status").textContent="ما طلع اقتراحات، جرّب تكتبها بطريقة تانية."; return; }
+    $("#ar-status").textContent="اختار وحدة، وبكمّلك الكرت.";
+    renderArOptions(opts);
+  }catch(e){ if (!(e && e.code==="cancelled")) aiError(e); }
+  finally{ if (arCtl===ctl){ arCtl=null; btn.disabled=false; $("#ar-go-label").textContent="اقترحلي كلمات"; } }
+}
+function renderArOptions(opts){
+  const box=$("#ar-options"); box.innerHTML="";
+  const existing=new Set(langCards().map(c=>norm(c.word)));
+  opts.forEach(o=>{
+    const card=el("div","ar-opt");
+    const top=el("div","ar-opt-top");
+    const w=el("span","ar-opt-w",o.w); w.lang=curLang; top.append(w);
+    if (o.register) top.append(el("span","reg "+(REGS[o.register]||"neutral"),o.register));
+    card.append(top);
+    if (o.meaning) card.append(el("div","meaning-s",o.meaning));
+    if (o.note) card.append(el("div","note-s",o.note));
+    if (o.example){ const ex=el("div","ex-s",o.example); ex.lang=curLang; card.append(ex); }
+    if (o.exampleAr) card.append(el("div","exa-s",o.exampleAr));
+    const acts=el("div","ar-opt-actions");
+    const pickB=el("button","btn primary sm", existing.has(norm(o.w)) ? "موجودة عندك" : "اختار هاي"); pickB.type="button"; pickB.disabled=existing.has(norm(o.w));
+    pickB.addEventListener("click",()=>pickArOption(o, card));
+    const sp=el("button","icon-btn"); sp.type="button"; sp.innerHTML=ICON_SPEAK; sp.setAttribute("aria-label","اسمع "+o.w);
+    sp.addEventListener("click",()=>speak(o.example ? o.w+". "+o.example : o.w, true));
+    acts.append(pickB, sp); card.append(acts);
+    box.append(card);
+  });
+}
+async function pickArOption(o, card){
+  document.querySelectorAll(".ar-opt").forEach(x=>x.classList.remove("chosen")); card.classList.add("chosen");
+  $("#in-word").value=o.w; $("#in-meaning").value=o.meaning;
+  [0,1,2].forEach(i=>{ $("#in-ex-"+i).value=""; $("#in-ar-"+i).value=""; });
+  if (o.example){ $("#in-ex-0").value=o.example; $("#in-ar-0").value=o.exampleAr||""; }
+  pendingInfo=null; filledFor={k:norm(o.w), w:o.w};
+  $("#ar-status").textContent="عم كمّل الأمثلة والشرح لـ «"+o.w+"»…";
+  await aiFillSingle();
+  $("#ar-status").textContent="جاهزة. راجعها تحت واكبس «ضيف الكرت».";
+  $("#add-form").scrollIntoView({behavior:"smooth", block:"start"});
+}
+$("#ar-go").addEventListener("click", suggestFromArabic);
+$("#ar-text").addEventListener("keydown", e=>{ if (e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); suggestFromArabic(); } });
 
 let bulkItems=[], bulkCtl=null, fillCtl=null, pendingInfo=null, enriching=null;
+/* the word the meaning and examples in the add form were written for */
+let filledFor=null;
+function markStale(){
+  const w=$("#in-word").value.trim();
+  const stale = !!filledFor && !!w && norm(w)!==filledFor.k;
+  $("#in-meaning").closest(".field").classList.toggle("stale", stale);
+  $("#in-ex-0").closest(".field").classList.toggle("stale", stale);
+  if (!$("#ai-fill").disabled) $("#ai-fill-label").textContent = stale ? "عبّيلي من جديد" : "عبّيلي";
+}
+function clearFilled(){
+  $("#in-meaning").value=""; [0,1,2].forEach(i=>{ $("#in-ex-"+i).value=""; $("#in-ar-"+i).value=""; });
+  pendingInfo=null; filledFor=null; markStale();
+}
 function updatePreviewCount(){
   const ready=bulkItems.filter(it=>it.meaning.trim()).length;
   const b=$("#preview-add"); b.textContent="ضيف "+nCards(ready)+" لـ«"+deckLabel($("#add-deck").value==="__new"?"":$("#add-deck").value)+"»"; b.disabled=!ready;
@@ -2353,11 +2946,26 @@ $("#preview-add").addEventListener("click", async ()=>{
 });
 $("#fill-missing").addEventListener("click", async ()=>{
   if (fillCtl){ fillCtl.abort(); return; }
-  const targets=missingCards();
-  if (!targets.length) return;
+  const allT=missingCards();
+  if (!allT.length) return;
+  const targets=allT.filter(isWordCard), sqT=allT.filter(c=>!isWordCard(c));
   fillCtl=new AbortController();
   let done=0;
   try{
+    for (const kind of ["sent","q"]){
+      const list=sqT.filter(c=>kindOf(c)===kind);
+      for (let i=0;i<list.length;i+=AI_CHUNK){
+        $("#fill-missing-label").textContent="Claude عم يكمّل الجمل والأسئلة… · اكبس لتوقف";
+        const chunk=list.slice(i,i+AI_CHUNK);
+        const res=await aiSQ(kind, chunk.map(c=>c.prompt||c.word), fillCtl.signal);
+        for (let j=0;j<chunk.length;j++){
+          const r=res[j]; if (!r || !r.word) continue;
+          const patch={word:r.word, meaning:r.meaning, fix:r.fix, examples:r.examples, example:r.examples[0]?r.examples[0].en:"", exampleAr:r.examples[0]?r.examples[0].ar:""};
+          if (!chunk[j].prompt) patch.prompt=chunk[j].word;
+          await updateCard(chunk[j].id, patch); done++;
+        }
+      }
+    }
     for (let i=0;i<targets.length;i+=AI_CHUNK){
       $("#fill-missing-label").textContent="Claude عم يكمّل… "+Math.min(i+AI_CHUNK,targets.length)+" من "+targets.length+" · اكبس لتوقف";
       const chunk=targets.slice(i,i+AI_CHUNK);
@@ -2379,6 +2987,13 @@ $("#fill-missing").addEventListener("click", async ()=>{
 });
 document.addEventListener("keydown", e=>{
   const t=e.target;
+  if (!$("#car").hidden){
+    if (e.key==="Escape"){ e.preventDefault(); closeCar(); }
+    else if (e.key===" " && !(t.closest && t.closest("button"))){ e.preventDefault(); $("#car-play").click(); }
+    return;
+  }
+  if (e.key==="Escape" && !$("#edit-sheet").hidden){ e.preventDefault(); closeEdit(); return; }
+  if (!$("#edit-sheet").hidden) return;
   if (e.key==="Escape" && !$("#sheet").hidden){ e.preventDefault(); closeSheet(); return; }
   if (!$("#sheet").hidden) return;
   if (tab==="stats" || tab==="words" || tab==="listen") return;
@@ -2392,6 +3007,7 @@ document.addEventListener("keydown", e=>{
   if (t.closest && t.closest("input,textarea,select,button,summary")) return;
   if (e.key===" "){ e.preventDefault(); flip(); }
   else if (view==="review" && flipped && /^[1-4]$/.test(e.key)){ e.preventDefault(); rate(+e.key); }
+  else if (view==="review" && (e.key==="z"||e.key==="Z") && lastRate){ e.preventDefault(); undoRate(); }
   else if (view==="browse" && e.key==="ArrowLeft"){ e.preventDefault(); go(1); }
   else if (view==="browse" && e.key==="ArrowRight"){ e.preventDefault(); go(-1); }
 });
@@ -2454,7 +3070,25 @@ function enChip(w, note){
   return b;
 }
 function renderInfo(c){
-  const box=$("#word-info");
+  renderInfoInner(c);
+  const box=$("#word-info"); if (box.hidden) return;
+  const head=box.querySelector(".wi-head"); if (!head) return;
+  const body=el("div","wi-body");
+  [...box.childNodes].forEach(n=>{ if (n!==head) body.append(n); });
+  const tg=el("div","wi-toggle"); tg.tabIndex=0; tg.setAttribute("role","button");
+  const open=!!settings.infoOpen;
+  tg.setAttribute("aria-expanded", String(open));
+  head.remove(); tg.append(head, el("span","wi-chev"));
+  const toggle=()=>{ settings.infoOpen=!settings.infoOpen; saveSettings(); renderInfo(current()); };
+  tg.addEventListener("click", e=>{ if (e.target.closest("button")) return; toggle(); });
+  tg.addEventListener("keydown", e=>{ if (e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); } });
+  box.append(tg);
+  box.classList.toggle("open", open);
+  if (open) box.append(body);
+  else { const info=cleanInfo(c.info); box.append(el("p","wi-peek", info && (info.usage||info.pron) ? "اللفظ، كيف بتستعملها، مرادفات وكلمات بتمشي معها… اكبس لتفتح" : "لسا ما في شرح لهالكلمة. اكبس لتفتح وتخلّي Claude يكتبه.")); }
+}
+function renderInfoInner(c){
+  const box=$("#word-info"); box.classList.remove("open");
   const show = tab==="study" && c && flipped;
   if (!show){ box.hidden=true; return; }
   const info=cleanInfo(c.info);
@@ -2539,13 +3173,14 @@ function setLang(code){
   if (!LANGS[code] || code===curLang) { $("#lang-sel").value=curLang; return; }
   if (auto.on) stopAuto();
   stopSpeaking(); stopDict();
-  curLang=code; settings.lang=code; saveSettings();
+  if (dlg.on) stopDlg();
+  curLang=code; settings.lang=code; saveSettings(); lastRate=null; pinId=null;
   decks = deckStore[code] || [];
   selDeck="*"; settings.deck="*"; addDeckChoice=null;
   curId=null; order=[]; flipped=false; listQuery=""; $("#word-search").value="";
   fillVoiceSelect(); applyLang(); renderLangs();
   if (tab==="quiz") quizShowSetup();
-  render();
+  render(); renderDlg();
   toast("صرت عم تدرس "+LANGS[code].name+" "+LANGS[code].flag);
 }
 async function saveLangs(){
@@ -2584,6 +3219,7 @@ function renderEngine(){
       ? "أحلى صوت، بس بيوقف لما تطلع من الصفحة. 4 أصوات بتختار منهم تحت."
       : "بيضل يشتغل حتى لو طلعت من الصفحة. على Edge اختار صوت فيه «Natural» لأحلى نتيجة.";
   $("#bg-panel").hidden = eng!=="claude";
+  renderRate();
 }
 function setEngine(e){
   if (e==="claude" && (!ttsCap || ttsBlocked)){ toast("صوت Claude مو متاح هون"); return; }
@@ -2605,41 +3241,895 @@ $("#el-save").addEventListener("click", ()=>{
 });
 document.querySelectorAll("[data-engine]").forEach(b=>b.addEventListener("click",()=>setEngine(b.dataset.engine)));
 
-/* ---------- standalone: seed + backup ---------- */
-function applyBundle(d){
-  if (!d || !Array.isArray(d.cards)) throw new Error("bad");
-  cards = d.cards; localSave();
-  if (d.decks && typeof d.decks==="object"){ deckStore = d.decks; try{ localStorage.setItem("fc-decks", JSON.stringify(deckStore)); }catch(e){} }
-  if (Array.isArray(d.langs)){ const l=d.langs.filter(x=>LANGS[x]); if (l.length){ langList=l; try{ localStorage.setItem("fc-langs", JSON.stringify(langList)); }catch(e){} } }
-  if (d.days && typeof d.days==="object"){ days=d.days; try{ localStorage.setItem("fc-days", JSON.stringify(days)); }catch(e){} }
-  decks = (deckStore[curLang]||[]).filter(x=>typeof x==="string");
-  renderLangs(); render();
+/* ---------- card kinds: filter and adding sentences / questions ---------- */
+function renderTypeFilter(){
+  const base=deckBase(), tf=["word","sent","q"].includes(settings.typeFilter) ? settings.typeFilter : "*";
+  const n={"*":base.length, word:0, sent:0, q:0}; base.forEach(c=>n[kindOf(c)]++);
+  const items=[["*","الكل"],["word","كلمات"],["sent","جمل"],["q","أسئلة"]];
+  document.querySelectorAll(".type-seg").forEach(box=>{
+    box.innerHTML="";
+    items.forEach(([k,label])=>{
+      const b=el("button",null,label); b.type="button"; b.setAttribute("aria-pressed", String(k===tf));
+      b.append(el("b",null,String(n[k])));
+      b.addEventListener("click",()=>setTypeFilter(k));
+      box.append(b);
+    });
+  });
 }
-function seedFromFile(){
-  fetch("cards.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
-    if (!d) return;
-    applyBundle(d); toast("انحمّلت كلماتك ("+cards.length+" كلمة)");
-  }).catch(()=>{});
+function setTypeFilter(k){
+  if (auto.on) stopAuto();
+  settings.typeFilter=k; saveSettings();
+  order=[]; curId=null; flipped=false; lastRate=null; pinId=null; listLimit=60;
+  render();
 }
-$("#backup-out").addEventListener("click", ()=>{
-  const data = JSON.stringify({cards, decks:deckStore, langs:langList, days}, null, 0);
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));
-  a.download="flashcards-backup-"+new Date().toISOString().slice(0,10)+".json";
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+let addType="word", sqCtl=null;
+function renderAddType(){
+  document.querySelectorAll("#add-type button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.t===addType)));
+  const w=addType==="word";
+  $("#add-form").hidden=!w; $("#bulk-box").hidden=!w; $("#add-sq").hidden=w;
+  $("#ar-ask").hidden = !sampleFn || !w;
+  $("#add-title").textContent = w ? "ضيف كلمة" : addType==="sent" ? "ضيف جملة" : "ضيف سؤال";
+  if (w) return;
+  $("#sq-label").textContent = addType==="sent"
+    ? "اكتب فكرتك بالعربي، أو جملة كتبتها "+L().adj+" (كل كرت بسطر)"
+    : "اكتب السؤال "+L().adj+"، وإذا فيه غلط بصححه (كل سؤال بسطر)";
+  $("#sq-text").placeholder = addType==="sent"
+    ? (curLang==="da" ? "مثلاً: بدي قول للزبون إنه الطرد رح يتأخر لبكرا\nJeg har ikke tid i dag fordi jeg arbejde om natten" : "مثلاً: بدي قول إني بحب شغلي بس بدي أتطور\nI didn't went to work yesterday")
+    : (curLang==="da" ? "Hvad laver du i weekenden?\nHvor længe har du boet i Danmark?" : "What do you do for a living?\nWhy you want this job?");
+  $("#sq-text").setAttribute("dir","auto");
+  $("#sq-note").textContent = !sampleFn ? "Claude مو متاح هون، فالكرت بينحفظ متل ما كتبته وبتكمّله بعدين من «كمّل ووسّع الكروت»."
+    : addType==="sent" ? "Claude بيصحح الجملة وبيكتبلك 3 طرق طبيعية لنفس الفكرة، من الأبسط للأقوى، ومتى بتستعمل كل وحدة."
+    : "Claude بيصحح السؤال إذا فيه غلط، وبيكتبلك جوابين طبيعيين مختلفين مع ترجمتهم.";
+  const sel=$("#sq-deck"), keep=sel.value || (isVirtualDeck(selDeck) ? "" : selDeck);
+  fillDeckOptions(sel, false, keep);
+  const nw=[...sel.options].find(o=>o.value==="__new"); if (nw) nw.remove();
+  if ([...sel.options].some(o=>o.value===keep)) sel.value=keep;
+}
+document.querySelectorAll("#add-type button").forEach(b=>b.addEventListener("click",()=>{
+  if (b.dataset.t!==addType && sqPending.length){ sqPending=[]; }
+  addType=b.dataset.t; renderSQPreview(); $("#sq-status").textContent="";
+  renderAddType(); updateAiUI();
+  (addType==="word" ? $("#in-word") : $("#sq-text")).focus({preventScroll:true});
+}));
+async function aiSQ(kind, texts, signal){
+  if (!sampleFn) throw {code:"not_granted"};
+  const LN=L().en;
+  const who = `an Arabic speaker who speaks the Levantine (Syrian) dialect, lives in Denmark, works night shifts as a delivery driver, is also a software developer, and is learning everyday ${LN}${curLang==="en" ? " at about B1-B2 level" : ""}`;
+  const items = texts.map((t,i)=>(i+1)+". "+String(t).replace(/\s+/g," ").slice(0,400)).join("\n");
+  const prompt = kind==="sent" ? `You are making ${LN} speaking flashcards for ${who}.
+Each numbered item below is either an idea he wrote in Arabic, or a ${LN} sentence he wrote himself, which may have mistakes.
+For each item return an object:
+- "corrected": one natural, correct ${LN} sentence that says exactly his idea, written in ${L().style}. If he wrote ${LN}, keep his sentence and only fix what is wrong or unnatural. If he wrote Arabic, say the idea the way a native speaker would.
+- "meaning": the idea in short, natural Levantine Arabic.
+- "fix": only if he wrote ${LN} with mistakes, one short Levantine Arabic sentence explaining what was wrong; otherwise "".
+- "ways": exactly 3 different natural ways to say the same idea in ${LN}, ordered from the simplest to the strongest or most fluent. Each is {"t": the ${LN} sentence, "reg": exactly one of "رسمي", "عادي", "عامّي", "note": a few Levantine Arabic words on when to use it, for example "مع الأصحاب" or "بالشغل مع المدير" or "بإيميل رسمي"}. Keep each sentence short and really spoken.
+Reply with only a JSON array of exactly ${texts.length} objects, in the same order as the items.
+
+Items:
+${items}` : `You are making ${LN} speaking flashcards for ${who}. He practises answering questions out loud.
+Each numbered item below is a question he wants to practise, written in ${LN} (it may have mistakes) or in Arabic.
+For each item return an object:
+- "corrected": the question in natural, correct ${LN}, written in ${L().style}. If his ${LN} question is already right, keep it unchanged.
+- "meaning": its Levantine Arabic translation.
+- "fix": only if he wrote ${LN} with mistakes, one short Levantine Arabic sentence explaining what was wrong; otherwise "".
+- "answers": exactly 2 natural answers a native speaker would really give, clearly different from each other (for example a short one and a fuller one, or a yes and a no, or two different situations). Each is 1 to 2 short sentences. When the question is personal, answer as he could (his work, his life in Denmark). Each is {"t": the ${LN} answer, "ar": its Levantine Arabic translation}.
+Reply with only a JSON array of exactly ${texts.length} objects, in the same order as the items.
+
+Items:
+${items}`;
+  const res = await sampleFn.json(prompt, {modelTier:"default", signal});
+  if (!Array.isArray(res)) throw {code:"invalid_json"};
+  const str = v => typeof v==="string" ? v.trim().slice(0,400) : "";
+  return texts.map((t,i)=>{
+    const r = res[i] && typeof res[i]==="object" ? res[i] : {};
+    const exs = kind==="sent"
+      ? (Array.isArray(r.ways) ? r.ways : []).map(w=>({en:str(w&&w.t), ar:[str(w&&w.reg), str(w&&w.note)].filter(Boolean).join(" · ")})).filter(x=>x.en).slice(0,3)
+      : (Array.isArray(r.answers) ? r.answers : []).map(a=>({en:str(a&&a.t), ar:str(a&&a.ar)})).filter(x=>x.en).slice(0,2);
+    return {word:str(r.corrected), meaning:str(r.meaning), fix:str(r.fix), examples:exs};
+  });
+}
+async function addKindCard(kind, prompt, r, deck){
+  const body={type:kind, prompt:prompt.trim(), word:(r && r.word) || prompt.trim(), meaning:(r && r.meaning) || "", lang:curLang, createdAt:Date.now()};
+  const exs=(r && r.examples) || [];
+  if (exs.length){ body.examples=exs; body.example=exs[0].en; body.exampleAr=exs[0].ar||""; }
+  if (r && r.fix) body.fix=r.fix;
+  if (deck) body.deck=deck;
+  if (mode==="live"){ await db.collection("cards").add(body); }
+  else { cards.push({id:"l"+Date.now()+Math.random().toString(36).slice(2,6), ...body}); localSave(); render(); }
+}
+/* results wait here until you look at them and press «ضيف» */
+let sqPending=[];
+function sqInput(val, cls, lang, ph, on){
+  const i=document.createElement("input"); i.type="text"; i.className=cls; i.value=val||""; if (lang) i.lang=lang;
+  if (cls==="en") i.dir="ltr"; if (ph) i.placeholder=ph;
+  i.addEventListener("input", ()=>on(i.value)); return i;
+}
+function renderSQPreview(){
+  const out=$("#sq-out"); out.innerHTML="";
+  if (!sqPending.length) return;
+  const kind0=sqPending[0].kind;
+  out.append(el("h3",null,"راجع قبل ما تضيف"));
+  out.append(el("p","sub","عدّل اللي بدك، أو خلّي Claude يكتبها من جديد، أو شيلها. ما بينضاف شي لحتى تكبس «ضيف»."));
+  sqPending.forEach((it,idx)=>{
+    const box=el("div","sq-res");
+    const top=el("div","sq-top");
+    const src=el("span","sq-src", it.prompt); src.setAttribute("dir","auto"); top.append(src);
+    const rm=el("button","btn sm","شيل"); rm.type="button";
+    rm.addEventListener("click",()=>{ sqPending.splice(idx,1); renderSQPreview(); });
+    top.append(rm); box.append(top);
+    const r=it.r;
+    box.append(el("span","lbl", it.kind==="sent" ? "الجملة الصح" : "السؤال"));
+    box.append(sqInput(r.word,"en",curLang,"",v=>{ r.word=v; }));
+    if (r.fix) box.append(el("div","fix-note","✎ "+r.fix));
+    box.append(el("span","lbl","المعنى"));
+    box.append(sqInput(r.meaning,"ar","ar","",v=>{ r.meaning=v; }));
+    box.append(el("span","lbl", it.kind==="sent" ? "3 طرق، من الأبسط للأقوى" : "جوابين"));
+    const rows=el("div","ex-rows");
+    const n = it.kind==="q" ? 2 : 3;
+    for (let k=0;k<n;k++){
+      const x = r.examples[k] || (r.examples[k]={en:"",ar:""});
+      const row=el("div","ex-row"); row.append(el("span","exn",String(k+1)));
+      row.append(sqInput(x.en,"en",curLang, it.kind==="q" ? "جواب" : "جملة", v=>{ x.en=v; }));
+      row.append(sqInput(x.ar,"ar","ar", it.kind==="sent" ? "عادي · متى بتستعملها" : "ترجمته", v=>{ x.ar=v; }));
+      rows.append(row);
+    }
+    box.append(rows);
+    if (sampleFn){
+      const re=el("button","btn ai-btn sm","اكتبها من جديد"); re.type="button";
+      re.addEventListener("click", async ()=>{
+        re.disabled=true; re.textContent="عم يكتب…";
+        try{ const [nr]=await aiSQ(it.kind,[it.prompt]); if (nr && nr.word){ it.r=nr; } }
+        catch(e){ aiError(e); }
+        renderSQPreview();
+      });
+      const fa=el("div","form-actions"); fa.append(re); box.append(fa);
+    }
+    out.append(box);
+  });
+  const acts=el("div","form-actions");
+  const add=el("button","btn primary", "ضيف "+(sqPending.length>1 ? nCards(sqPending.length) : (kind0==="sent" ? "الجملة" : "السؤال"))); add.type="button"; add.id="sq-confirm";
+  add.addEventListener("click", confirmSQ);
+  const cancel=el("button","btn","إلغاء"); cancel.type="button";
+  cancel.addEventListener("click",()=>{ sqPending=[]; renderSQPreview(); $("#sq-status").textContent=""; });
+  acts.append(add,cancel); out.append(acts);
+}
+async function confirmSQ(){
+  const btn=$("#sq-confirm"); if (!btn || btn.disabled) return;
+  const ready=sqPending.filter(it=>it.r.word.trim());
+  if (!ready.length){ toast("ما في شي جاهز للإضافة"); return; }
+  btn.disabled=true;
+  let ok=0;
+  for (const it of ready){
+    const r={word:it.r.word.trim(), meaning:it.r.meaning.trim(), fix:it.r.fix||"", examples:it.r.examples.map(x=>({en:x.en.trim(), ar:x.ar.trim()})).filter(x=>x.en)};
+    try{ await addKindCard(it.kind, it.prompt, r, it.deck); ok++; }
+    catch(e){ toast(e && e.code==="quota_exceeded" ? "صار في كروت كتير، احذف شي قديم" : "ما زبطت الإضافة، جرب كمان مرة"); break; }
+  }
+  sqPending=sqPending.filter(it=>!ready.slice(0,ok).includes(it));
+  renderSQPreview();
+  if (ok){ $("#sq-status").textContent="انضاف "+nCards(ok)+" لـ«"+deckLabel(ready[0].deck)+"»"; toast("انضاف "+nCards(ok)); }
+}
+async function addSQ(){
+  if (mode==="loading"){ toast("استنى لتتحمّل الكروت"); return; }
+  if (sqCtl) return;
+  const kind=addType, deck=$("#sq-deck").value;
+  const lines=$("#sq-text").value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).slice(0,20);
+  if (!lines.length){ toast(kind==="sent" ? "اكتب فكرة أو جملة" : "اكتب السؤال"); $("#sq-text").focus(); return; }
+  const have=new Set([...langCards().filter(c=>!isWordCard(c)).map(c=>norm(c.prompt||c.word)), ...sqPending.map(it=>norm(it.prompt))]);
+  const todo=lines.filter(l=>!have.has(norm(l)));
+  const dup=lines.length-todo.length;
+  if (!todo.length){ toast("هالكرت موجود عندك"); return; }
+  if (!sampleFn){
+    let ok=0;
+    for (const l of todo){ try{ await addKindCard(kind, l, null, deck); ok++; }catch(e){ break; } }
+    if (ok){ $("#sq-text").value=""; toast("انضاف "+nCards(ok)+". Claude بيكمّله لما يكون متاح"); }
+    return;
+  }
+  const ctl=new AbortController(); sqCtl=ctl;
+  const btn=$("#sq-go"); btn.disabled=true; $("#sq-stop").hidden=false;
+  let got=0;
+  try{
+    for (let i=0;i<todo.length;i+=AI_CHUNK){
+      const chunk=todo.slice(i,i+AI_CHUNK);
+      $("#sq-go-label").textContent="Claude عم يكتب…"+(todo.length>1 ? " "+Math.min(i+AI_CHUNK,todo.length)+" من "+todo.length : "");
+      const res=await aiSQ(kind, chunk, ctl.signal);
+      chunk.forEach((p,j)=>{ const r=res[j]; if (r && r.word){ sqPending.push({kind, prompt:p, r, deck}); got++; } });
+      renderSQPreview();
+    }
+    $("#sq-text").value="";
+    $("#sq-status").textContent = (got ? "راجعهم تحت واكبس «ضيف»" : "ما طلع شي، جرب تكتبها بطريقة تانية")+(dup ? " · تخطيت "+nCards(dup)+" موجودين" : "");
+  }catch(e){
+    if (!(e && e.code==="cancelled")) aiError(e);
+  }finally{
+    sqCtl=null; btn.disabled=false; $("#sq-stop").hidden=true; $("#sq-go-label").textContent="اكتبلي الكرت";
+  }
+}
+$("#sq-go").addEventListener("click", addSQ);
+$("#sq-stop").addEventListener("click", ()=>sqCtl && sqCtl.abort());
+$("#sq-text").addEventListener("keydown", e=>{ if (e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); addSQ(); } });
+
+/* ---------- say your answer, Claude listens and judges ---------- */
+function spokenAnswer(c){
+  const id=c.id, btn=$("#rev-mic");
+  listenFor({
+    words: 999, quiet: 2600, max: 30000,
+    partial: t=>{ $("#rev-mic-label").textContent = t ? (t.length>30 ? "…"+t.slice(-28) : t) : "عم اسمعك…"; },
+    state: st=>{ const on=st==="listening"||st==="starting"; btn.classList.toggle("on", on); $("#rev-mic-label").textContent = st==="starting" ? "لحظة…" : st==="listening" ? "عم اسمعك… احكي" : st==="finishing" ? "عم افهم…" : "قول جوابك"; },
+    done: heard=>{
+      btn.classList.remove("on"); $("#rev-mic-label").textContent="قول جوابك";
+      const cur=current(); if (!heard || !cur || cur.id!==id || flipped) return;
+      revResult={id, heard, sp:true, loading:!!sampleFn, fb:null, err:false};
+      flipped=true; renderCard();
+      if (sampleFn) judgeAnswer(cur, heard, revResult);
+    }
+  });
+}
+async function judgeAnswer(c, heard, rr){
+  const LN=L().en, k=kindOf(c), exs=examplesOf(c);
+  const task = k==="sent"
+    ? `He had to say this idea in ${LN}: "${c.meaning || c.prompt || ""}". Good ways to say it:\n${exs.map((x,i)=>(i+1)+". "+x.en).join("\n")}`
+    : `He was asked: "${c.word}". Example good answers (his answer may say something different; that is fine if it really answers the question):\n${exs.map((x,i)=>(i+1)+". "+x.en).join("\n")}`;
+  const prompt=`A learner who speaks Levantine (Syrian) Arabic and lives in Denmark is practising speaking ${LN} out loud.
+${task}
+What he said (from speech-to-text, so ignore punctuation, capital letters and small transcription slips):
+"""${heard.slice(0,600)}"""
+Judge how well he said it in ${LN}. Reply with only a JSON object:
+{"score": a number 1 to 4 (1 = not understandable, wrong language, or does not ${k==="sent" ? "say the idea" : "answer the question"}; 2 = understandable but with clear mistakes; 3 = good with small mistakes; 4 = correct and natural), "better": "what he said, corrected and made natural in ${LN}, keeping his own words and idea where possible", "note": "1 to 2 short sentences in simple Levantine Arabic: what was good, and the most important mistake to fix or a tip to sound more natural", "closest": ${k==="sent" ? "the number 1 to 3 of the given way closest to what he said, or 0" : "0"}}`;
+  try{
+    const r=await sampleFn.json(prompt,{modelTier:"default"});
+    const str=v=>typeof v==="string" ? v.trim().slice(0,500) : "";
+    const sc=Math.max(1, Math.min(4, Math.round(+((r||{}).score)||0) || 1));
+    rr.fb={score:sc, better:str(r&&r.better), note:str(r&&r.note), closest: Math.max(0, Math.min(3, Math.round(+((r||{}).closest)||0)))};
+  }catch(e){
+    rr.err=true;
+    if (e && AI_OFF.includes(e.code)) aiError(e);
+  }
+  rr.loading=false;
+  const cur=current();
+  if (revResult===rr && cur && cur.id===rr.id && flipped) renderCard();
+}
+function renderFeedback(box, rr, c){
+  const sc = rr.fb ? rr.fb.score : 0;
+  box.className="rev-heard sp"+(sc>=3 ? " ok" : sc===2 ? " mid" : sc===1 ? " bad" : "");
+  box.textContent="";
+  const l1=el("div"); const hs=el("span","en",rr.heard); hs.lang=curLang; hs.dir="ltr"; l1.append("قلت: ", hs); box.append(l1);
+  if (rr.loading){ box.append(el("div","fb-wait","Claude عم يسمع جوابك…")); return; }
+  if (rr.err || !rr.fb){ if (rr.err) box.append(el("div","fb-wait","ما قدر Claude يقيّم هلأ. قارن جوابك مع اللي تحت.")); return; }
+  const V={4:"ممتاز! صح وطبيعي", 3:"منيح، في غلطات صغيرة", 2:"مفهوم، بس في غلطات", 1:"مو واضح، جرّب كمان مرة"};
+  box.append(el("div","fb-verdict",V[sc]));
+  if (rr.fb.better && norm(rr.fb.better)!==norm(rr.heard)){
+    const b=el("div","fb-better"); b.append("الأحسن: ");
+    const t=el("span","en",rr.fb.better); t.lang=curLang; b.append(t);
+    const sp=el("button","icon-btn"); sp.type="button"; sp.innerHTML=ICON_SPEAK; sp.setAttribute("aria-label","اسمع الجملة الأحسن");
+    sp.addEventListener("click", e=>{ e.stopPropagation(); speak(rr.fb.better); });
+    b.append(sp); box.append(b);
+  }
+  if (rr.fb.note) box.append(el("div","fb-note",rr.fb.note));
+}
+
+/* ---------- compact bar on phones ---------- */
+function renderFilterBtn(){
+  const parts=[];
+  const tf=settings.typeFilter;
+  if (tf==="word") parts.push("كلمات"); else if (tf==="sent") parts.push("جمل"); else if (tf==="q") parts.push("أسئلة");
+  if (tab==="study" && settings.studyDir==="m2w") parts.push("بالعكس");
+  if (shuffled) parts.push("عشوائي");
+  $("#filters-sum").textContent = parts.length ? parts.join(" · ") : "فلتر";
+  $("#filters-btn").classList.toggle("active", parts.length>0);
+}
+$("#filters-btn").addEventListener("click", ()=>{
+  const bar=$("#mode-bar"), open=!bar.classList.contains("open");
+  bar.classList.toggle("open", open); $("#filters-btn").setAttribute("aria-expanded", String(open));
 });
-$("#backup-in-btn").addEventListener("click", ()=>$("#backup-in").click());
-$("#backup-in").addEventListener("change", e=>{
-  const f=e.target.files && e.target.files[0]; if (!f) return;
-  f.text().then(t=>{ applyBundle(JSON.parse(t)); toast("رجعت النسخة ("+cards.length+" كلمة)"); })
-   .catch(()=>toast("هاد الملف مو نسخة من التطبيق"))
-   .finally(()=>{ e.target.value=""; });
-});
-if (!window.claude){
-  const cb=document.querySelector('[data-engine="claude"]'); if (cb) cb.hidden=true;
-  const sg=cb && cb.parentElement; if (sg) sg.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
+
+/* ---------- restore from a backup ---------- */
+let restorePlan=null;
+function cleanBackupCard(x){
+  if (!x || typeof x!=="object" || typeof x.word!=="string" || !x.word.trim()) return null;
+  const str=(v,n)=>typeof v==="string" ? v.slice(0,n||600) : null;
+  const c={word:x.word.trim().slice(0,400), lang: LANGS[x.lang] ? x.lang : "en", createdAt: Number.isFinite(x.createdAt) ? x.createdAt : Date.now()};
+  ["meaning","deck","example","exampleAr","note","prompt","fix"].forEach(k=>{ const v=str(x[k]); if (v!==null && v!=="") c[k]=v; });
+  if (x.type==="sent" || x.type==="q") c.type=x.type;
+  if (Array.isArray(x.examples)) c.examples=x.examples.filter(e=>e && typeof e.en==="string" && e.en.trim()).slice(0,3).map(e=>({en:e.en.slice(0,400), ar: typeof e.ar==="string" ? e.ar.slice(0,400) : ""}));
+  if (x.learned===true){ c.learned=true; if (Number.isFinite(x.learnedAt)) c.learnedAt=x.learnedAt; }
+  if (Number.isFinite(x.misses)) c.misses=x.misses;
+  ["srs","srsR"].forEach(k=>{
+    const s=x[k]; if (!s || typeof s!=="object" || !Number.isFinite(s.due)) return;
+    const o={}; ["step","due","interval","ease","reps","lapses","last"].forEach(f=>{ if (Number.isFinite(s[f])) o[f]=s[f]; });
+    ["state","firstDay"].forEach(f=>{ if (typeof s[f]==="string") o[f]=s[f].slice(0,20); });
+    c[k]=o;
+  });
+  const inf=cleanInfo(x.info); if (inf) c.info=inf;
+  return c;
 }
+function planRestore(data){
+  if (!data || typeof data!=="object" || !Array.isArray(data.cards)) throw {code:"bad_file"};
+  const ids=new Set(cards.map(c=>c.id)), keys=new Set(cards.map(c=>langOf(c)+"|"+kindOf(c)+"|"+norm(c.word)));
+  const add=[]; let same=0, bad=0;
+  for (const x of data.cards){
+    const c=cleanBackupCard(x); if (!c){ bad++; continue; }
+    const k=c.lang+"|"+kindOf(c)+"|"+norm(c.word);
+    if ((x && ids.has(x.id)) || keys.has(k)){ same++; continue; }
+    keys.add(k); add.push(c);
+  }
+  const decksIn = data.decks && typeof data.decks==="object" && !Array.isArray(data.decks) ? data.decks : null;
+  const langsIn = Array.isArray(data.langs) ? data.langs.filter(l=>LANGS[l]) : [];
+  return {add, same, bad, total:data.cards.length, decks:decksIn, langs:langsIn};
+}
+function showRestore(msg, canGo){
+  $("#bk-restore-box").hidden=false; $("#bk-restore-msg").textContent=msg;
+  $("#bk-restore-acts").hidden=!canGo; $("#bk-restore-go").disabled=false;
+}
+$("#bk-restore").addEventListener("click", ()=>$("#bk-file").click());
+/* GitHub version: cards.json next to the page carries new cards; add only the ones you don't have */
+$("#bk-site").addEventListener("click", async ()=>{
+  restorePlan=null;
+  try{
+    const r=await fetch("cards.json",{cache:"no-store"}); if (!r.ok) throw 0;
+    restorePlan=planRestore(await r.json());
+  }catch(e){ showRestore("ما قدرت جيب الكروت من الموقع. تأكد إنك متصل بالإنترنت.", false); return; }
+  const p=restorePlan;
+  if (!p.add.length){ showRestore("كل الكروت اللي عالموقع ("+nCards(p.total)+") موجودين عندك.", false); return; }
+  showRestore("عالموقع "+nCards(p.add.length)+" جديد مش عندك. تقدّمك بالكروت الموجودة ما رح يتغيّر.", true);
+});
+$("#bk-file").addEventListener("change", async e=>{
+  const f=e.target.files && e.target.files[0]; e.target.value=""; if (!f) return;
+  restorePlan=null;
+  try{
+    if (f.size>30*1024*1024) throw {code:"too_big"};
+    restorePlan=planRestore(JSON.parse(await f.text()));
+  }catch(err){ showRestore("هالملف مو نسخة من Lexora، أو انضرب. اختار ملف JSON نزّلته من «نسخة كاملة».", false); return; }
+  const p=restorePlan;
+  if (!p.add.length){ showRestore("بالنسخة "+nCards(p.total)+"، وكلهم موجودين عندك. ما في شي لترجيعه.", false); return; }
+  showRestore("بالنسخة "+nCards(p.total)+". "+nCards(p.add.length)+" مو موجودين عندك، رح ينضافوا (ومعهم مواعيد مراجعتهم إذا كانت موجودة)."+(p.same ? " و"+nCards(p.same)+" موجودين أصلاً، ما رح ألمسهم." : "")+(p.bad ? " ("+p.bad+" ناقصين ما بينفعوا)" : ""), true);
+});
+$("#bk-restore-cancel").addEventListener("click", ()=>{ restorePlan=null; $("#bk-restore-box").hidden=true; });
+$("#bk-restore-go").addEventListener("click", async ()=>{
+  const p=restorePlan; if (!p) return;
+  if (mode==="loading"){ toast("استنى لتتحمّل الكروت"); return; }
+  const go=$("#bk-restore-go"); go.disabled=true;
+  let ok=0;
+  try{
+    // languages and groups first, so the cards land in places that exist
+    const newLangs=[...new Set([...p.langs, ...p.add.map(c=>c.lang)])].filter(l=>!langList.includes(l));
+    if (newLangs.length){ langList=[...langList, ...newLangs]; await saveLangs(); }
+    if (p.decks){
+      const merged={...deckStore};
+      for (const [lang, names] of Object.entries(p.decks)){
+        if (!LANGS[lang] || !Array.isArray(names)) continue;
+        const cur=new Set(merged[lang]||[]); names.forEach(n=>{ if (typeof n==="string" && n.trim()) cur.add(n.trim().slice(0,40)); });
+        merged[lang]=[...cur];
+      }
+      deckStore=merged; decks=deckStore[curLang]||[];
+      if (mode==="live") await db.doc("meta/decks").set({names: deckStore.en || [], byLang: deckStore});
+      else { try{ localStorage.setItem("fc-decks", JSON.stringify(deckStore)); }catch(e){} }
+    }
+    if (mode==="live"){
+      /* ten at a time: a big backup finishes in a minute instead of many */
+      for (let i=0;i<p.add.length;i+=10){
+        const chunk=p.add.slice(i,i+10);
+        await Promise.all(chunk.map(c=>db.collection("cards").add(c)));
+        ok+=chunk.length;
+        $("#bk-restore-msg").textContent="عم رجّع… "+ok+" من "+p.add.length;
+      }
+    } else {
+      for (const c of p.add){ cards.push({id:"l"+Date.now()+Math.random().toString(36).slice(2,6), ...c}); ok++; }
+    }
+    if (mode!=="live") localSave();
+    restorePlan=null;
+    showRestore("رجعوا "+nCards(ok)+" ✓", false);
+    renderLangs(); render();
+  }catch(e){
+    if (mode!=="live") localSave();
+    showRestore("وقف بالنص: رجعوا "+nCards(ok)+" من "+p.add.length+". جرّب كمان مرة، الموجودين ما بيتكرروا.", false);
+    restorePlan=null; render();
+  }
+});
+
+/* ---------- a dialogue line becomes a sentence card ---------- */
+async function dlgToCard(ln, btn){
+  const t=ln.text;
+  if (langCards().some(c=>!isWordCard(c) && (norm(c.word)===norm(t) || norm(c.prompt||"")===norm(ln.ar||"\u0000"))) || sqPending.some(it=>norm(it.r.word)===norm(t))){ toast("هالجملة عندك أصلاً"); return; }
+  let r={word:t, meaning:ln.ar||"", fix:"", examples:[]};
+  if (sampleFn){
+    btn.disabled=true; toast("Claude عم يكتبلك 3 طرق لهالجملة…");
+    try{ const [x]=await aiSQ("sent",[t]); if (x && x.word) r=x; }
+    catch(e){ aiError(e); }
+    finally{ btn.disabled=false; }
+  }
+  if (!r.meaning) r.meaning=ln.ar||"";
+  if (dlg.on) stopDlg();
+  addType="sent";
+  sqPending.push({kind:"sent", prompt: ln.ar || t, r, deck: isVirtualDeck(selDeck) ? "" : selDeck});
+  setTab("words");
+  if ($("#add-panel").hidden) $("#add-toggle").click();
+  renderAddType(); renderSQPreview();
+  $("#sq-status").textContent="راجعها تحت واكبس «ضيف». قدّام الكرت رح تكون الترجمة العربية، وإنت بتقولها بالـ"+L().name+".";
+  setTimeout(()=>$("#sq-out").scrollIntoView({behavior:"smooth", block:"start"}), 60);
+}
+
+/* ---------- reverse: say the word ---------- */
+function revMicClick(){
+  const c0=current();
+  if (c0 && !flipped && !isWordCard(c0) && tab==="study"){ spokenAnswer(c0); return; }
+  const c=current(); if (!c || !isRev() || flipped || !isWordCard(c)) return;
+  const id=c.id, btn=$("#rev-mic");
+  listenFor({
+    words: Math.max(1, coreOf(c.word).split(" ").filter(Boolean).length),
+    partial: t=>{ $("#rev-mic-label").textContent = t ? t : "عم اسمعك…"; },
+    state: st=>{ const on=st==="listening"||st==="starting"; btn.classList.toggle("on", on); $("#rev-mic-label").textContent = st==="starting" ? "لحظة…" : st==="listening" ? "عم اسمعك…" : st==="finishing" ? "عم افهم…" : "قولها"; },
+    done: (heard)=>{
+      btn.classList.remove("on"); $("#rev-mic-label").textContent="قولها";
+      const cur=current(); if (!heard || !cur || cur.id!==id || flipped) return;
+      revResult={id, heard, res: wordMatch(heard, cur.word)};
+      flipped=true; renderCard();
+      speak(cur.word, true);
+    }
+  });
+}
+$("#rev-mic").addEventListener("click", revMicClick);
+
+/* ---------- complete the sentence ---------- */
+function findBlank(sentence, word){
+  const raw=word.trim(), lower=sentence.toLowerCase();
+  const lead=LEAD[curLang];
+  const core=(lead ? raw.toLowerCase().replace(lead,"") : raw.toLowerCase()).replace(/[?!.,;:¿¡…]+/g,"").replace(/\s+/g," ").trim();
+  if (!core) return null;
+  if (core.includes(" ")){
+    const i=lower.indexOf(core);
+    if (i>=0) return {before:sentence.slice(0,i), ans:sentence.slice(i,i+core.length), after:sentence.slice(i+core.length)};
+    /* a phrase whose verb changes form ("at have fri" → "har fri"): hide only the verb,
+       if every other word of the phrase is in the sentence */
+    const parts=core.split(/\s+/), head=parts[0];
+    const words=(lower.match(/[\p{L}\p{M}'’-]+/gu)||[]);
+    if (!parts.slice(1).every(x=>words.includes(x))) return null;
+    const re2=/[\p{L}\p{M}'’-]+/gu; let m2, b2=null, l2=0;
+    while ((m2=re2.exec(sentence))){
+      const t=m2[0].toLowerCase(); if (parts.slice(1).includes(t)) continue;
+      let k=0; while (k<t.length && k<head.length && t[k]===head[k]) k++;
+      if (k>l2){ l2=k; b2=m2; }
+    }
+    if (!b2 || l2<Math.min(2, head.length)) return null;
+    return {before:sentence.slice(0,b2.index), ans:b2[0], after:sentence.slice(b2.index+b2[0].length)};
+  }
+  const re=/[\p{L}\p{M}'’-]+/gu; let m, best=null, bestLen=0;
+  while ((m=re.exec(sentence))){
+    const t=m[0].toLowerCase(); let k=0; while (k<t.length && k<core.length && t[k]===core[k]) k++;
+    if (k>bestLen){ bestLen=k; best=m; }
+  }
+  const need = core.length<=3 ? core.length : Math.max(3, Math.ceil(core.length*0.6));
+  if (!best || bestLen<need) return null;
+  return {before:sentence.slice(0,best.index), ans:best[0], after:sentence.slice(best.index+best[0].length)};
+}
+function clozeOptions(c){ return examplesOf(c).map(e=>{ const b=findBlank(e.en, c.word); return b ? {...b, ar:e.ar, en:e.en} : null; }).filter(Boolean); }
+function sentWithBlank(cl, filled, bad){
+  const d=el("div","sent"); d.lang=curLang;
+  d.append(cl.before);
+  const b=el("span", filled ? "fill"+(bad?" bad":"") : "blank", filled ? cl.ans : cl.ans.replace(/./g,"_"));
+  d.append(b, cl.after);
+  return d;
+}
+function showCloze(c){
+  const opts=clozeOptions(c);
+  const cl=quiz.cl=opts.length ? pick(opts) : null;
+  const P=$("#q-prompt");
+  $("#q-options").hidden=true; $("#q-typeform").hidden=false;
+  if (!cl){ nextQuestion(); return; }
+  const label=el("div","q-label","كمّل الجملة "+L().adj);
+  const ar=el("div","q-label", cl.ar||"");
+  const tools=el("div","cloze-tools");
+  const h1=el("button","btn sm","ورجيني المعنى"); h1.type="button";
+  const h2=el("button","btn sm","ورجيني الكلمة"); h2.type="button";
+  const hint=el("div","q-hint"); hint.hidden=true;
+  h1.addEventListener("click",()=>{ hint.hidden=false; hint.textContent=c.meaning||""; h1.hidden=true; });
+  h2.addEventListener("click",()=>{ hint.hidden=false; hint.textContent=""; const w=el("span","en",c.word); w.lang=curLang; hint.append((c.meaning?c.meaning+" · ":""), w, " (بس انتبه لشكلها بالجملة)"); h2.hidden=true; h1.hidden=true; });
+  tools.append(h1,h2);
+  if (dict){
+    const mb=el("button","btn sm"); mb.type="button"; mb.innerHTML=MIC_SVG; const ml=el("span",null,"قولها"); mb.append(ml);
+    mb.addEventListener("click",()=>{
+      if (quiz.answered) return;
+      listenFor({ words: cl.ans.split(/\s+/).length,
+        partial:t=>{ $("#q-input").value=t; },
+        state:st=>{ mb.classList.toggle("on", st==="listening"||st==="starting"); ml.textContent = st==="listening" ? "عم اسمعك…" : st==="starting" ? "لحظة…" : "قولها"; },
+        done:(heard)=>{ ml.textContent="قولها"; if (heard && !quiz.answered && quiz.cl===cl){ $("#q-input").value=heard; answerCloze(heard, true); } } });
+    });
+    tools.append(mb);
+  }
+  P.append(label, sentWithBlank(cl), ar, tools, hint);
+  const inp=$("#q-input"); inp.value=""; inp.disabled=false; inp.lang=curLang; inp.placeholder="اكتب الكلمة الناقصة";
+  inp.focus({preventScroll:true});
+}
+function answerCloze(raw, spoken){
+  const c=quiz.qs[quiz.i], cl=quiz.cl; if (!c || !cl || quiz.answered) return;
+  quiz.answered=true; $("#q-input").disabled=true; stopDict();
+  const a=norm(raw), t=norm(cl.ans);
+  let ok = a===t || (spoken && (" "+a+" ").includes(" "+t+" "));
+  const close = !ok && t.length>4 && lev(a,t)<=1;
+  if (close && spoken) ok=true;
+  const isBase = !ok && coreOf(raw)===coreOf(c.word) && coreOf(c.word)!==t;
+  const P=$("#q-prompt"); const old=P.querySelector(".sent"); if (old) old.replaceWith(sentWithBlank(cl, true, !ok));
+  const extra=el("div"); extra.style.display="flex"; extra.style.flexDirection="column"; extra.style.gap="2px";
+  if (!ok){
+    const y=el("div"); const ys=el("span","en",raw.trim()); y.append(spoken?"سمعت: ":"كتبت: ", ys); extra.append(y);
+    if (isBase) extra.append(el("div",null,"هي الكلمة الصح، بس بالجملة بدها تتصرّف: "+cl.ans));
+    else if (close) extra.append(el("div",null,"قريبة كتير، غلطة بحرف واحد."));
+  } else if (close) extra.append(el("div",null,"قريبة، انتبه عاللفظ"));
+  const s=el("div"); const w=el("span","en",c.word); s.append(w," = "+(c.meaning||"")); extra.append(s);
+  showFeedback(ok, c, extra);
+  speak(cl.en, true);
+}
+const MIC_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>';
+
+/* ---------- car mode ---------- */
+let wakeLock=null;
+async function keepAwake(on){
+  try{
+    if (on){ if (!wakeLock && navigator.wakeLock && !document.hidden){ const w=await navigator.wakeLock.request("screen"); wakeLock=w; w.addEventListener("release",()=>{ if (wakeLock===w) wakeLock=null; }); } }
+    else if (wakeLock){ const w=wakeLock; wakeLock=null; await w.release(); }
+  }catch(e){ wakeLock=null; }
+}
+document.addEventListener("visibilitychange", ()=>{ if (!document.hidden && !$("#car").hidden) keepAwake(true); });
+function openCar(){
+  if (dlg.on) stopDlg();
+  $("#car").hidden=false; keepAwake(true);
+  try{ const r=document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(()=>{}); }catch(e){}
+  renderCar(); $("#car-play").focus({preventScroll:true});
+}
+function closeCar(){
+  $("#car").hidden=true; keepAwake(false);
+  try{ if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{}); }catch(e){}
+  $("#car-open").focus({preventScroll:true});
+}
+function renderCar(){
+  if ($("#car").hidden) return;
+  const c=current(), info=auto.on ? auto.curInfo : null;
+  const pl=$("#car-play"); pl.classList.toggle("playing", auto.on);
+  pl.setAttribute("aria-label", auto.on ? "وقّف" : "شغّل");
+  $("#car-icon").innerHTML = auto.on ? '<rect x="6" y="6" width="12" height="12" rx="1"/>' : '<path d="M7 5v14l12-7z"/>';
+  $("#car-prev").disabled = $("#car-next").disabled = !c || order.length<2;
+  $("#car-prog").textContent = auto.on ? "الكرت "+auto.count+" / "+(settings.loop && !settings.autoLimit ? "∞" : autoTotal()) : (c ? (order.indexOf(curId)+1)+" / "+order.length : "");
+  const W=$("#car-word"), Ln=$("#car-line"), A=$("#car-ar"), Ph=$("#car-phase");
+  if (!c){ W.textContent=""; Ln.textContent="ما في كروت هون"; A.textContent=""; Ph.textContent=""; return; }
+  W.textContent=c.word; W.lang=curLang; W.classList.toggle("long", !isWordCard(c));
+  Ln.className="car-line"; Ln.textContent=""; A.textContent="";
+  if (!info){ Ph.textContent="اكبس ▶ لتبلّش"; Ln.textContent=c.meaning||""; return; }
+  Ph.textContent = phaseName(c, info.phase)+(info.phase==="e" && info.nEx>1 ? " "+(info.ex+1)+" من "+info.nEx : "")+(info.of>1 ? " · "+info.rep+" من "+info.of : "");
+  if (info.phase==="w"){ Ln.textContent=""; }
+  else if (info.phase==="m"){ Ln.textContent=c.meaning||""; }
+  else { const ex=examplesOf(c)[info.ex]; if (ex){ Ln.className="car-line en"; Ln.lang=curLang; Ln.textContent=ex.en; A.textContent=ex.ar||""; } }
+}
+function carStep(step){
+  const was=auto.on;
+  if (was) stopAuto();
+  if (!order.length) return;
+  const i=order.indexOf(curId);
+  curId=order[(i+step+order.length)%order.length]; flipped=false; renderCard();
+  if (was) startAuto(); else renderCar();
+}
+$("#car-open").addEventListener("click", openCar);
+$("#car-exit").addEventListener("click", closeCar);
+$("#car-play").addEventListener("click", ()=>{ auto.on ? stopAuto() : startAuto(); renderCar(); });
+$("#car-prev").addEventListener("click", ()=>carStep(-1));
+$("#car-next").addEventListener("click", ()=>carStep(1));
+
+/* ---------- backup ---------- */
+let downloadsCap=null;
+function csvCell(v){ v = v==null ? "" : String(v); return /[",\n\r;]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+function backupStamp(){ return isoDay(Date.now()); }
+/* outside Claude (GitHub Pages) there are no capabilities: save with a normal download link */
+const STANDALONE = !window.claude;
+async function saveFile(filename, data){
+  if (!downloadsCap && STANDALONE){
+    try{
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([data],{type: filename.endsWith(".csv") ? "text/csv" : "application/json"}));
+      a.download=filename; document.body.append(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+      toast("انحفظ الملف ✓");
+    }catch(e){ toast("ما زبط الحفظ"); }
+    return;
+  }
+  if (!downloadsCap) return;
+  try{ await downloadsCap.save({filename, data}); toast("انحفظ الملف ✓"); }
+  catch(e){
+    const c=e&&e.code;
+    if (c==="declined") return;
+    if (c==="host_unavailable") toast("التطبيق هون ما بيقدر يحفظ ملفات. افتح الرابط بالمتصفح أو عالكمبيوتر");
+    else if (c==="rate_limited") toast("في طلب حفظ مفتوح، استنى شوي");
+    else toast("ما زبط الحفظ هون");
+  }
+}
+$("#bk-csv").addEventListener("click", ()=>{
+  const head=["النوع","اللي كتبته","اللغة","المجموعة","الكلمة / الجملة","المعنى","نوع الكلمة","اللفظ","الأشكال","مثال 1","ترجمة 1","مثال 2","ترجمة 2","مثال 3","ترجمة 3","ملاحظة","تعلّمتها","الحالة","المراجعة الجاية"];
+  const rows=[head];
+  [...cards].sort((a,b)=>(langOf(a)+(a.createdAt||0)).localeCompare(langOf(b)+(b.createdAt||0))).forEach(c=>{
+    const i=cleanInfo(c.info)||{}, ex=examplesOf(c), st=cardStatus(c);
+    rows.push([KIND_LABEL[kindOf(c)], c.prompt||"", LANGS[langOf(c)].name, deckOf(c)||"عام", c.word, c.meaning||"", i.pos||"", i.pron||"", i.forms||"",
+      ex[0]?ex[0].en:"", ex[0]?ex[0].ar:"", ex[1]?ex[1].en:"", ex[1]?ex[1].ar:"", ex[2]?ex[2].en:"", ex[2]?ex[2].ar:"",
+      c.note||"", c.learned?"إي":"", st.text, c.srs&&c.srs.due ? isoDay(c.srs.due) : ""]);
+  });
+  saveFile("lexora-"+backupStamp()+".csv", "﻿"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n"));
+});
+$("#bk-json").addEventListener("click", ()=>{
+  const data={app:"lexora", version:1, exportedAt:new Date().toISOString(), langs:langList, decks:deckStore, settings:syncPick(), cards};
+  saveFile("lexora-"+backupStamp()+".json", JSON.stringify(data, null, 1));
+});
+
+/* ---------- study direction ---------- */
+function renderDir(){
+  const on=settings.studyDir==="m2w";
+  $("#dir-btn").setAttribute("aria-pressed", String(on));
+}
+$("#dir-btn").addEventListener("click", ()=>{
+  if (auto.on) stopAuto();
+  settings.studyDir = settings.studyDir==="m2w" ? "w2m" : "m2w"; saveSettings();
+  lastRate=null; pinId=null; curId=null; order=[]; flipped=false;
+  renderDir(); render();
+  toast(settings.studyDir==="m2w" ? "بتشوف المعنى بالعربي وبتتذكر الكلمة "+L().adj+". إلها مواعيد مراجعة لحالها." : "رجعت تشوف الكلمة وتتذكر معناها");
+});
+$("#undo").addEventListener("click", undoRate);
+renderDir();
+
+/* ---------- settings from the other device ---------- */
+function applySettingsUI(){
+  if (auto.on) stopAuto(true);
+  $("#new-per-day").value=String(settings.newPerDay);
+  $("#new-per-day-sq").value=String(settings.newPerDaySQ);
+  $("#auto-limit").value = settings.autoLimit>0 ? String(settings.autoLimit) : "";
+  renderRate();
+  $("#auto").checked=!!settings.auto;
+  [["#word-reps","wordReps"],["#ex-reps","exReps"],["#gap","gap"]].forEach(([s,k])=>{ $(s).value=String(settings[k]); });
+  [["#read-meaning","readMeaning"],["#read-example","readExample"],["#loop","loop"],["#bg-voice","bgVoice"]].forEach(([s,k])=>{ $(s).checked=!!settings[k]; });
+  $("#dlg-ar").checked=!!settings.dlgAr;
+  quiz.type=settings.quizType; quiz.dir=settings.quizDir; quiz.count=settings.quizCount;
+  if (shuffled!==!!settings.shuffle){ shuffled=!!settings.shuffle; $("#shuffle").setAttribute("aria-pressed",String(shuffled)); $("#auto-shuffle").checked=shuffled; order=[]; }
+  fillVoiceSelect(); renderDir();
+  if (tab==="quiz" && !$("#quiz-setup").hidden) quizShowSetup();
+  render();
+}
+
+/* ---------- edit a card ---------- */
+let editId=null, editReturn=null, editKind="word", edFix=null;
+function openEdit(c){
+  if (!c) return;
+  if (auto.on) stopAuto();
+  editId=c.id; editReturn=document.activeElement; editKind=kindOf(c); edFix=null;
+  const ek=editKind;
+  $("#edit-title").textContent = ek==="sent" ? "عدّل كرت الجملة" : ek==="q" ? "عدّل كرت السؤال" : "عدّل الكرت";
+  $("#ed-prompt-field").hidden = ek==="word"; $("#ed-prompt").value = c.prompt||"";
+  $("#ed-prompt-label").textContent = ek==="q" ? "السؤال متل ما كتبته" : "الفكرة أو الجملة متل ما كتبتها";
+  $("#ed-word-label").textContent = ek==="sent" ? "الجملة الصح "+L().adj : ek==="q" ? "السؤال "+L().adj : "الكلمة "+L().adj;
+  $("#ed-ex-label").textContent = ek==="sent" ? "3 طرق، من الأبسط للأقوى، وجنب كل وحدة متى بتستعملها" : ek==="q" ? "جوابين مع ترجمتهم" : "الأمثلة مع ترجمتها";
+  $("#ed-ex-2").closest(".ex-row").hidden = ek==="q";
+  [0,1,2].forEach(i=>{ $("#ed-ar-"+i).placeholder = ek==="sent" ? "عادي · متى بتستعملها" : "ترجمته"; });
+  $("#ed-ai-label").textContent = ek==="word" ? "اكتبلي أمثلة جديدة" : "خلّي Claude يكتبها من جديد";
+  $("#ed-word").value=c.word||""; $("#ed-word").lang=curLang;
+  $("#ed-meaning").value=c.meaning||"";
+  fillDeckOptions($("#ed-deck"), false, deckOf(c));
+  const nw=[...$("#ed-deck").options].find(o=>o.value==="__new"); if (nw) nw.remove();
+  const exs=examplesOf(c);
+  [0,1,2].forEach(i=>{ $("#ed-ex-"+i).value=(exs[i]&&exs[i].en)||""; $("#ed-ar-"+i).value=(exs[i]&&exs[i].ar)||""; $("#ed-ex-"+i).lang=curLang; $("#ed-ex-"+i).placeholder= ek==="q" ? "جواب "+L().adj : "جملة "+L().adj; });
+  $("#ed-note").value=c.note||"";
+  $("#ed-msg").textContent="";
+  $("#ed-ai").hidden=!sampleFn;
+  const d=$("#ed-del"); d.classList.remove("armed"); d.textContent="احذف الكرت"; d.dataset.armed="";
+  $("#edit-sheet").hidden=false;
+  setTimeout(()=>$("#ed-word").focus({preventScroll:true}), 30);
+}
+function closeEdit(){
+  $("#edit-sheet").hidden=true; editId=null;
+  if (editReturn && editReturn.focus && document.contains(editReturn)) editReturn.focus({preventScroll:true});
+}
+$("#edit-close").addEventListener("click", closeEdit);
+$("#ed-cancel").addEventListener("click", closeEdit);
+$("#edit-sheet").addEventListener("click", e=>{ if (e.target===$("#edit-sheet")) closeEdit(); });
+$("#edit-btn").addEventListener("click", ()=>openEdit(current()));
+$("#edit-form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const c=cards.find(x=>x.id===editId); if (!c){ closeEdit(); return; }
+  const word=$("#ed-word").value.trim().replace(/\s+/g," "), meaning=$("#ed-meaning").value.trim();
+  if (!word){ $("#ed-msg").textContent = editKind==="word" ? "اكتب الكلمة" : "اكتب الجملة"; $("#ed-word").focus(); return; }
+  if (norm(word)!==norm(c.word) && langCards().some(x=>x.id!==c.id && norm(x.word)===norm(word))){ $("#ed-msg").textContent="في كرت تاني بنفس الكلمة."; return; }
+  const exs=[0,1,2].slice(0, editKind==="q" ? 2 : 3).map(i=>({en:$("#ed-ex-"+i).value.trim(), ar:$("#ed-ar-"+i).value.trim()})).filter(x=>x.en);
+  const patch={word, meaning, deck:$("#ed-deck").value, examples:exs, example: exs[0]?exs[0].en:"", exampleAr: exs[0]?exs[0].ar:"", note:$("#ed-note").value.trim()};
+  if (editKind!=="word"){ patch.prompt=$("#ed-prompt").value.trim(); if (edFix!==null) patch.fix=edFix; }
+  const wordChanged = norm(word)!==norm(c.word);
+  if (wordChanged && editKind==="word") patch.info=null;
+  const btn=$("#ed-save"); btn.disabled=true;
+  try{
+    await updateCard(c.id, patch);
+    closeEdit();
+    if (mode!=="live") render();
+    toast(wordChanged && editKind==="word" ? "انحفظ. الشرح القديم انشال لأنه الكلمة تغيّرت" : "انحفظت التعديلات");
+  }catch(err){ $("#ed-msg").textContent="ما انحفظ، جرب كمان مرة"; }
+  finally{ btn.disabled=false; }
+});
+$("#ed-ai").addEventListener("click", async ()=>{
+  const w=$("#ed-word").value.trim(); if (!w || !sampleFn) return;
+  const b=$("#ed-ai"); b.disabled=true; $("#ed-ai-label").textContent="عم يكتب…";
+  if (editKind!=="word"){
+    try{
+      const [r]=await aiSQ(editKind, [$("#ed-prompt").value.trim() || w]);
+      if (r && r.word){
+        $("#ed-word").value=r.word; if (r.meaning) $("#ed-meaning").value=r.meaning; edFix=r.fix||"";
+        [0,1,2].forEach(i=>{ const x=r.examples[i]; $("#ed-ex-"+i).value=x?x.en:""; $("#ed-ar-"+i).value=x?(x.ar||""):""; });
+        $("#ed-msg").textContent="Claude كتبها من جديد. راجعها واكبس «احفظ».";
+      }
+    }catch(e){ aiError(e); }
+    finally{ b.disabled=false; $("#ed-ai-label").textContent="خلّي Claude يكتبها من جديد"; }
+    return;
+  }
+  try{
+    const [r]=await aiFill([{word:w, meaning:$("#ed-meaning").value.trim(), examples:[]}]);
+    if (!$("#ed-meaning").value.trim() && r.meaning) $("#ed-meaning").value=r.meaning;
+    [0,1,2].forEach(i=>{ const x=r.examples[i]; $("#ed-ex-"+i).value=x?x.en:""; $("#ed-ar-"+i).value=x?(x.ar||""):""; });
+    $("#ed-msg").textContent="هي أمثلة جديدة. راجعها واكبس «احفظ».";
+  }catch(e){ aiError(e); }
+  finally{ b.disabled=false; $("#ed-ai-label").textContent="اكتبلي أمثلة جديدة"; }
+});
+$("#ed-del").addEventListener("click", async ()=>{
+  const d=$("#ed-del");
+  if (!d.dataset.armed){ d.dataset.armed="1"; d.classList.add("armed"); d.textContent="متأكد؟ اكبس كمان مرة للحذف"; setTimeout(()=>{ d.dataset.armed=""; d.classList.remove("armed"); d.textContent="احذف الكرت"; },4000); return; }
+  const id=editId; closeEdit(); if (id) await removeCard(id);
+});
+
+/* ---------- daily dialogue ---------- */
+const dlgStore = {};
+const dlg = {on:false, run:0, idx:-1, busy:null};
+const DLG_CTX = {
+  da: "the learner, Maher, works night shifts as a parcel delivery driver in Denmark. Pick one situation: at work (a colleague, the dispatcher on the phone, a customer at a delivery stop, a locked gate, a missing or damaged parcel, the scanner) or daily life in Denmark (supermarket, a neighbour, the doctor, the kommune, the bus, the weather, the weekend)",
+  en: "pick one everyday situation: small talk with a neighbour or friend, a job interview or stand-up meeting for a software developer, shopping, a phone call, plans for the weekend",
+};
+function dlgKey(){ return "dlg-"+curLang; }
+function dlgClean(x){
+  if (!x || typeof x!=="object") return null;
+  const str=(v,n)=>typeof v==="string" ? v.trim().slice(0,n||300) : "";
+  const people = x.people && typeof x.people==="object" ? {A:str(x.people.A,30)||"A", B:str(x.people.B,30)||"B"} : {A:"A",B:"B"};
+  const lines=(Array.isArray(x.lines)?x.lines:[]).map(l=>({who: l && l.who==="B" ? "B" : "A", text:str(l&&l.text), ar:str(l&&l.ar), hl:(Array.isArray(l&&l.hl)?l.hl:[]).map(h=>str(h,60)).filter(Boolean).slice(0,6)})).filter(l=>l.text).slice(0,12);
+  if (!lines.length) return null;
+  return {title:str(x.title,120), people, lines, used:(Array.isArray(x.used)?x.used:[]).map(u=>str(u,80)).filter(Boolean).slice(0,14), at: typeof x.at==="number" ? x.at : Date.now(), lang: str(x.lang,6) || curLang};
+}
+function loadDlg(){
+  const lang=curLang;
+  if (mode==="loading" || dlgStore[lang]!==undefined) return;
+  dlgStore[lang]=null;
+  if (mode==="live" && db){
+    db.doc("meta/dlg-"+lang).get().then(snap=>{ const d=snap && snap.exists ? dlgClean(snap.data()) : null; if (d) dlgStore[lang]=d; if (lang===curLang){ applyTab(); renderDlg(); } }).catch(()=>{});
+  } else {
+    try{ const d=dlgClean(JSON.parse(localStorage.getItem("fc-"+dlgKey())||"null")); if (d) dlgStore[lang]=d; }catch(e){}
+  }
+  renderDlg();
+}
+async function saveDlg(d){
+  dlgStore[curLang]=d;
+  if (mode==="live" && db){ try{ await db.doc("meta/dlg-"+curLang).set(d); }catch(e){} }
+  else { try{ localStorage.setItem("fc-"+dlgKey(), JSON.stringify(d)); }catch(e){} }
+}
+function markText(text, hl){
+  const frag=document.createDocumentFragment();
+  const hs=[...new Set(hl)].filter(h=>h.length>1).sort((a,b)=>b.length-a.length);
+  if (!hs.length){ frag.append(text); return frag; }
+  const esc=h=>h.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const re=new RegExp("("+hs.map(esc).join("|")+")","gi");
+  let last=0, m;
+  while ((m=re.exec(text))){ if (m.index>last) frag.append(text.slice(last,m.index)); const mk=document.createElement("mark"); mk.textContent=m[0]; frag.append(mk); last=m.index+m[0].length; if (!m[0].length) re.lastIndex++; }
+  if (last<text.length) frag.append(text.slice(last));
+  return frag;
+}
+function renderDlg(){
+  const box=$("#dlg-box"); box.innerHTML="";
+  const d=dlgStore[curLang];
+  $("#dlg-play").hidden=!(d && d.lines.length);
+  $("#dlg-new").hidden=!sampleFn;
+  $("#dlg-ar").checked=!!settings.dlgAr;
+  if (!dlg.busy) $("#dlg-new-label").textContent = d ? "اكتبلي حوار جديد" : "اكتبلي حوار";
+  if (!d) return;
+  if (d.title) box.append(el("div","dlg-title",d.title));
+  d.lines.forEach((ln,i)=>{
+    const b=el("div","dlg-line "+(ln.who==="B"?"b":"a")+(i===dlg.idx?" on":""));
+    const who=el("div","dlg-who"); who.append(el("span",null,d.people[ln.who]||ln.who));
+    const sp=el("button","icon-btn"); sp.type="button"; sp.innerHTML=ICON_SPEAK; sp.setAttribute("aria-label","اسمع هالجملة");
+    sp.addEventListener("click",()=>{ if (dlg.on) stopDlg(); speak(ln.text,true); });
+    const ad=el("button","icon-btn"); ad.type="button"; ad.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'; ad.setAttribute("aria-label","ضيف هالجملة ككرت"); ad.title="ضيفها ككرت جملة";
+    ad.addEventListener("click", ()=>dlgToCard(ln, ad));
+    const tools=el("span","dlg-tools"); tools.append(sp, ad);
+    who.append(tools); b.append(who);
+    const t=el("div","dlg-t"); t.lang=curLang; t.append(markText(ln.text, ln.hl)); b.append(t);
+    if (ln.ar) b.append(el("div","dlg-a",ln.ar));
+    box.append(b);
+  });
+  if (d.used.length){
+    const s=el("div","wi-sec"); s.append(el("h3",null,"كلماتك اللي بالحوار"));
+    const ch=el("div","dlg-words");
+    d.used.forEach(w=>{ const c=langCards().find(x=>norm(x.word)===norm(w)); ch.append(enChip(w, c ? c.meaning : "")); });
+    s.append(ch); box.append(s);
+  }
+}
+function dlgWords(){
+  const t=Date.now();
+  const score=c=>{ const st=c.srs; let s=Math.random(); if (isHard(c)) s+=5; if (st && st.state!=="review") s+=4; if (st && st.last && t-st.last<3*DAY) s+=3; if (st && st.state==="review" && st.interval<7) s+=2; if (!st) s+=1; return s; };
+  return langCards().filter(c=>isWordCard(c) && c.word && c.meaning).map(c=>[score(c),c]).sort((a,b)=>b[0]-a[0]).slice(0,10).map(x=>x[1]);
+}
+async function newDlg(){
+  if (!sampleFn || dlg.busy) return;
+  const ws=dlgWords();
+  if (ws.length<3){ toast("ضيف كم كلمة أول، وبعدين بكتبلك حوار فيهم"); return; }
+  if (dlg.on) stopDlg();
+  const ctl=new AbortController(); dlg.busy=ctl;
+  const b=$("#dlg-new"); b.disabled=true; $("#dlg-new-label").textContent="عم يكتب الحوار…";
+  const LN=L().en, lang=curLang;
+  const prompt=`Write a short, natural spoken dialogue in ${LN} for a learner who speaks Levantine (Syrian) Arabic and lives in Denmark.
+Setting: ${DLG_CTX[lang] || "pick one everyday situation in daily life"}.
+Use as many of these ${LN} words or phrases as fit naturally (at least 5), inflected as needed:
+${ws.map(c=>"- "+c.word+" ("+c.meaning+")").join("\n")}
+Rules: 6 to 8 lines, alternating between two people A and B. Each line is short (3 to 12 words) and sounds like ${L().style}, at about A2 to B1 level. No narration, no stage directions.
+Reply with only a JSON object:
+{"title": "a short title in Levantine Arabic", "people": {"A": "a first name", "B": "a first name"}, "lines": [{"who": "A", "text": "the line in ${LN}", "ar": "a natural Levantine Arabic translation", "hl": ["the exact substrings of text that are forms of the listed words"]}], "used": ["each listed word you used, exactly as it is written in the list"]}`;
+  try{
+    const res=await sampleFn.json(prompt,{modelTier:"default", signal:ctl.signal});
+    const d=dlgClean({...(res||{}), at:Date.now(), lang});
+    if (!d){ toast("ما طلع حوار، جرب كمان مرة"); return; }
+    if (lang!==curLang){ dlgStore[lang]=d; return; }
+    await saveDlg(d);
+    renderDlg();
+    toast("جاهز. اكبس «شغّل الحوار» واسمع");
+  }catch(e){ if (!(e && e.code==="cancelled")) aiError(e); }
+  finally{ dlg.busy=null; b.disabled=false; renderDlg(); }
+}
+function renderDlgPlay(){
+  $("#dlg-play-label").textContent = dlg.on ? "وقّف" : "شغّل الحوار";
+  $("#dlg-play").classList.toggle("playing", dlg.on);
+  $("#dlg-play-icon").innerHTML = dlg.on ? '<rect x="6" y="6" width="12" height="12" rx="1"/>' : '<path d="M7 5v14l12-7z"/>';
+}
+function markDlg(i){
+  dlg.idx=i;
+  document.querySelectorAll("#dlg-box .dlg-line").forEach((n,k)=>n.classList.toggle("on", k===i));
+  const n=document.querySelectorAll("#dlg-box .dlg-line")[i];
+  if (n && !document.hidden) n.scrollIntoView({block:"nearest", behavior:"smooth"});
+}
+async function dlgSay(l){
+  for (;;){
+    const browser = !tts || (tts!==elTts && document.hidden && canBgBrowser());
+    try{ await sayLine(l, browser); return; }
+    catch(e){
+      if (!dlg.on || !(e && e.code==="stopped")) throw e;
+      if (document.hidden && canBgBrowser()) continue;
+      throw e;
+    }
+  }
+}
+async function playDlg(){
+  if (dlg.on){ stopDlg(); return; }
+  const d=dlgStore[curLang]; if (!d || !d.lines.length) return;
+  if (auto.on) stopAuto();
+  if (!tts && (ttsBlocked || !window.speechSynthesis)){ noVoice(); return; }
+  if (!tts) speechSynthesis.cancel();
+  primeAudio();
+  dlg.on=true; const run=++dlg.run; renderDlgPlay();
+  const alive=()=>dlg.on && dlg.run===run;
+  const vA=settings.voice||"buttery", vB = vA==="rounded" ? "airy" : "rounded";
+  try{
+    for (let i=0;i<d.lines.length;i++){
+      if (!alive()) return;
+      markDlg(i);
+      const ln=d.lines[i], v = ln.who==="B" ? vB : vA;
+      await dlgSay({text:ln.text, language:curLang, voice:v});
+      if (!alive()) return;
+      if (settings.dlgAr && ln.ar){ await wait(400); if (!alive()) return; await dlgSay({text:ln.ar, language:"ar", voice:v}); if (!alive()) return; }
+      await wait(Math.max(500, settings.gap*1000));
+    }
+  }catch(e){ if (alive() && !(e && e.code==="stopped")) toast(elErr(e&&e.code) || "وقف الصوت، جرب كمان مرة"); }
+  finally{ if (dlg.run===run){ dlg.on=false; markDlg(-1); renderDlgPlay(); } }
+}
+function stopDlg(){
+  if (!dlg.on) return;
+  dlg.on=false; dlg.run++;
+  if (tts) tts.stop().catch(()=>{});
+  if (!!window.speechSynthesis) speechSynthesis.cancel();
+  markDlg(-1); renderDlgPlay();
+}
+$("#dlg-new").addEventListener("click", newDlg);
+$("#dlg-play").addEventListener("click", playDlg);
+$("#dlg-ar").addEventListener("change", e=>{ settings.dlgAr=e.target.checked; saveSettings(); });
 
 /* ---------- start ---------- */
 function startLocal(){
@@ -2651,12 +4141,29 @@ function startLocal(){
   renderLangs();
   try{ const ds=JSON.parse(localStorage.getItem("fc-days")||"{}"); if (ds && typeof ds==="object") days=ds; }catch(e){}
   render(); updateVoiceNote();
-  if (!Array.isArray(stored)) seedFromFile();
+  if (!Array.isArray(stored) && STANDALONE) seedFromFile();
+}
+function seedFromFile(){
+  fetch("cards.json",{cache:"no-store"}).then(r=>r.ok ? r.json() : null).then(d=>{
+    if (!d || !Array.isArray(d.cards)) return;
+    const p=planRestore({cards:d.cards});
+    cards = p.add.map((c,i)=>({id:"l"+Date.now().toString(36)+i, ...c}));
+    localSave();
+    if (d.decks && typeof d.decks==="object" && !Array.isArray(d.decks)){ deckStore=d.decks; try{ localStorage.setItem("fc-decks", JSON.stringify(deckStore)); }catch(e){} decks=(deckStore[curLang]||[]).filter(x=>typeof x==="string"); }
+    if (Array.isArray(d.langs)){ const l=d.langs.filter(x=>LANGS[x]); if (l.length){ langList=l; saveLangs(); } }
+    renderLangs(); render();
+    toast("انحمّلت كروتك ("+cards.length+" كرت)");
+  }).catch(()=>{});
+}
+if (STANDALONE){
+  const cb=document.querySelector('[data-engine="claude"]'); if (cb) cb.hidden=true;
+  const sg=cb && cb.parentElement; if (sg) sg.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
 }
 (async ()=>{
   const use = n => (window.claude && window.claude.use) ? Promise.resolve(window.claude.use(n)).catch(()=>null) : Promise.resolve(null);
-  use("sample").then(s=>{ sampleFn = typeof s==="function" ? s : null; updateAiUI(); });
-  use("dictation").then(d=>{ if (d) setupDictation(d); });
+  use("sample").then(s=>{ sampleFn = typeof s==="function" ? s : null; updateAiUI(); applyTab(); renderDlg(); });
+  use("dictation").then(d=>{ if (d){ setupDictation(d); renderCard(); } });
+  use("downloads").then(d=>{ downloadsCap=d||null; $("#backup-panel").hidden=false; $("#bk-export").hidden=!downloadsCap && !STANDALONE; $("#bk-note").hidden=!downloadsCap && !STANDALONE; $("#bk-site").hidden=!STANDALONE; });
   const [d,t] = await Promise.all([use("db"), use("tts")]);
   ttsCap = t;
   tts = settings.engine==="eleven" ? elTts : settings.engine==="browser" ? null : t;
@@ -2694,6 +4201,19 @@ function startLocal(){
     if (!langList.includes(curLang)) langList=[...langList, curLang];
     renderLangs();
   }, ()=>{});
+  db.doc("meta/settings").onSnapshot(snap=>{
+    const d = snap.exists ? snap.data() : null;
+    const r = d && d.s && typeof d.s==="object" ? d.s : null;
+    syncReady=true;
+    if (!r){ queueSync(); return; }
+    let changed=false;
+    SYNC_KEYS.forEach(k=>{
+      if (!(k in r) || typeof r[k]!==typeof SETTINGS_DEF[k]) return;
+      if (JSON.stringify(r[k])!==JSON.stringify(settings[k])){ settings[k]=r[k]; changed=true; }
+    });
+    lastSynced=JSON.stringify(syncPick());
+    if (changed){ try{ localStorage.setItem("fc-settings", JSON.stringify(settings)); }catch(e){} applySettingsUI(); }
+  }, ()=>{ syncReady=true; });
   db.collection("days").onSnapshot(snap=>{
     const o={}; snap.docs.forEach(x=>{ o[x.id]=x.data(); });
     for (const id of dayDirty) if (days[id]) o[id]=days[id];
